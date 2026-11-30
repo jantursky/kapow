@@ -591,6 +591,12 @@ public final class com/jantursky/kapow/KapowInteraction : java/lang/Enum {
 	public static fun values ()[Lcom/jantursky/kapow/KapowInteraction;
 }
 
+public final class com/jantursky/kapow/KapowLazyItemKt {
+	public static final fun kapowItems (Landroidx/compose/foundation/lazy/LazyListScope;Ljava/util/List;Lcom/jantursky/kapow/ChangeEffect;Lcom/jantursky/kapow/ChangeEffect;Lkotlin/jvm/functions/Function4;)V
+	public static synthetic fun kapowItems$default (Landroidx/compose/foundation/lazy/LazyListScope;Ljava/util/List;Lcom/jantursky/kapow/ChangeEffect;Lcom/jantursky/kapow/ChangeEffect;Lkotlin/jvm/functions/Function4;ILjava/lang/Object;)V
+	public static final fun rememberKapowRows (Ljava/util/List;Lkotlin/jvm/functions/Function1;Lcom/jantursky/kapow/KapowExit;ZLandroidx/compose/runtime/Composer;II)Ljava/util/List;
+}
+
 public final class com/jantursky/kapow/KapowMotion : java/lang/Enum {
 	public static final field Full Lcom/jantursky/kapow/KapowMotion;
 	public static final field Reduced Lcom/jantursky/kapow/KapowMotion;
@@ -602,6 +608,12 @@ public final class com/jantursky/kapow/KapowMotion : java/lang/Enum {
 
 public final class com/jantursky/kapow/KapowParticleLayerKt {
 	public static final fun KapowParticleLayer (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/jantursky/kapow/KapowRow {
+	public static final field $stable I
+	public final fun getItem ()Ljava/lang/Object;
+	public final fun getKey ()Ljava/lang/Object;
 }
 
 public final class com/jantursky/kapow/KapowSkeletonKt {

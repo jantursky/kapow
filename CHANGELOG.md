@@ -4,6 +4,12 @@ All notable changes to `io.github.jantursky:kapow` and its companion artifacts a
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-11-30
+
+### Added
+
+- `rememberKapowRows` and `kapowItems` play effects for lazy list rows: `added` plays once for a row inserted after the first composition, `moved` plays once for each row that moves, and a removed row plays its `KapowExit` until the exit has finished. Keys must be non-null and unique.
+
 ## [1.9.0] - 2026-11-30
 
 ### Added
@@ -120,7 +126,8 @@ All notable changes to `io.github.jantursky:kapow` and its companion artifacts a
 - `kapow-multihaptic` (`io.github.jantursky:kapow-multihaptic`): `rememberMultihapticFeedback()` plays feedback events as haptics through multihaptic.
 - Targets: Android (minSdk 23), iOS, JVM and wasmJs. The core needs only Compose runtime, foundation, UI and animation. Not yet checked on an Android or iOS device, or in Firefox and Safari.
 
-[Unreleased]: https://github.com/jantursky/kapow/compare/1.9.0...HEAD
+[Unreleased]: https://github.com/jantursky/kapow/compare/1.10.0...HEAD
+[1.10.0]: https://github.com/jantursky/kapow/compare/1.9.0...1.10.0
 [1.9.0]: https://github.com/jantursky/kapow/compare/1.8.0...1.9.0
 [1.8.0]: https://github.com/jantursky/kapow/compare/1.7.0...1.8.0
 [1.7.0]: https://github.com/jantursky/kapow/compare/1.6.0...1.7.0

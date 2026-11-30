@@ -42,6 +42,53 @@ fun Inbox(messages: List<Message>) {
 - **Give rows a key.** With `key = { it.id }` a row stays with its message. Without keys, `LazyColumn` matches rows by position, so a reorder can play a row for a message whose value did not change.
 - **Clip with the layer.** A row's `LazyColumn` clips its children, so the particles need `KapowParticleLayer` above the list (see [particle layer](/guides/particle-layer)).
 
+## Lists
+
+`rememberKapowRows` and `kapowItems` play effects for the rows themselves: a row that is added plays `added`, a row that moves plays `moved`, and a row that is removed plays its exit before it leaves the list. Change the list, and the effects follow.
+
+```kotlin
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import com.jantursky.kapow.ChangeEffect
+import com.jantursky.kapow.KapowExit
+import com.jantursky.kapow.kapowItems
+import com.jantursky.kapow.rememberKapowRows
+
+data class Task(val id: Long, val title: String)
+
+@Composable
+fun TaskList() {
+    val tasks = remember { mutableStateListOf(Task(1, "Buy milk"), Task(2, "Walk"), Task(3, "Write")) }
+    val nextId = remember { mutableLongStateOf(4L) }
+    val rows = rememberKapowRows(tasks, key = { it.id }, removal = KapowExit.poof())
+    Column {
+        BasicText("Add", Modifier.clickable {
+            tasks.add(Task(nextId.longValue, "New task"))
+            nextId.longValue++
+        })
+        BasicText("Move first to end", Modifier.clickable { tasks.add(tasks.removeAt(0)) })
+        BasicText("Delete last", Modifier.clickable { tasks.removeAt(tasks.lastIndex) })
+        LazyColumn {
+            kapowItems(rows, added = ChangeEffect.sparkle(), moved = ChangeEffect.pulse()) { task ->
+                BasicText(task.title)
+            }
+        }
+    }
+}
+```
+
+- **Add** plays `added` once, on the new row. Rows below it shift without playing `moved`.
+- **Move** plays `moved` once, on the row that moved.
+- **Delete** plays the `removal` exit on the row and keeps it on screen until the exit has finished. Without `removal`, the row leaves at once.
+- **Keys must be non-null and unique.** `rememberKapowRows` throws `IllegalArgumentException` naming `key` when a key is null or two items share one.
+
 ## Dialogs
 
 Wrap the dialog content in `KapowAnimatedVisibility`. The enter and exit transitions run when `visible` changes.
