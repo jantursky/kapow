@@ -14,6 +14,7 @@ import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -125,6 +126,38 @@ public fun Modifier.kapowSkeleton(
     revealEasing: Easing = FastOutSlowInEasing,
 ): Modifier =
     kapowSkeleton(loading, shape, color, shimmer, shimmerColor, angle, duration, revealDuration, revealEasing, null)
+
+/**
+ * A [kapowSkeleton] whose colours come from [LocalKapowColors] at this point in the composition, so one palette
+ * retints every themed skeleton below it. It takes the same parameters as [kapowSkeleton] except the colours. A
+ * colour passed to [kapowSkeleton] itself is not affected by this function.
+ */
+@Stable
+public fun Modifier.kapowThemedSkeleton(
+    loading: Boolean,
+    shape: Shape = RoundedCornerShape(8.dp),
+    shimmer: Boolean = true,
+    angle: Float = 20f,
+    duration: Duration = 1500.milliseconds,
+    revealDuration: Duration = 300.milliseconds,
+    revealEasing: Easing = FastOutSlowInEasing,
+    loadingDescription: String? = null,
+): Modifier =
+    composed {
+        val colors = LocalKapowColors.current
+        kapowSkeleton(
+            loading = loading,
+            shape = shape,
+            color = colors.skeleton,
+            shimmer = shimmer,
+            shimmerColor = colors.skeletonShimmer,
+            angle = angle,
+            duration = duration,
+            revealDuration = revealDuration,
+            revealEasing = revealEasing,
+            loadingDescription = loadingDescription,
+        )
+    }
 
 private data class SkeletonElement(
     val loading: Boolean,

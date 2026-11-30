@@ -66,6 +66,12 @@ fun Score(score: Int) {
 
 Create the `ParticlePhysics` once if you reuse it, for example in a `remember` block.
 
+### Presets and copies
+
+Three presets are ready to use: `ParticlePhysics.Fountain` launches upward and falls back, `ParticlePhysics.Explode` bursts in every direction and slows quickly, and `ParticlePhysics.Float` drifts upward like bubbles. Each is a plain value, equal to the `of(...)` call that builds it.
+
+`copy(...)` changes only the parts you name: `ParticlePhysics.Explode.copy(gravity = 0f)`. `merge(other)` takes each part `other` sets and keeps this value's part elsewhere. A part cannot be cleared back to unset with `copy`; build a new value with `of(...)` for that.
+
 ## Seeds
 
 Effects with random parts take a `seed`: the scatter of `spray`, `confettiPop`, `hearts`, `fireworks`, `burst`, `speedLines`, `sparkle`, `stamp` and `glitch`, and the conditional `smoke`, `bubbles`, `flame`, `sparkles`, `confettiRain` and `repeat` (for its jitter). Transitions with a random pattern take one too: `dissolve`, `checker`, `blob` and `shatter`, and `KapowTypewriter` for its scrambled glyphs.

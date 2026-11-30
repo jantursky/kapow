@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -189,6 +191,66 @@ class SkeletonTest {
             mainClock.advanceTimeBy(200)
             assertEquals(sizeWithout, onNodeWithTag("skeleton").fetchSemanticsNode().size)
             assertEquals(0, capture().pixelsDifferentFrom(without))
+        }
+
+    private val palette =
+        KapowColors(
+            skeleton = Color(0xFF00C853),
+            skeletonShimmer = Color.Transparent,
+            particles = KapowDefaults.colors.particles,
+            heart = KapowDefaults.colors.heart,
+        )
+
+    private fun androidx.compose.ui.test.ComposeUiTest.paletteScene(
+        provided: KapowColors?,
+        explicit: Boolean,
+    ) {
+        setEffectContent(KapowMotion.Full) {
+            val content: @Composable () -> Unit = {
+                Box(Modifier.fillMaxSize().background(Color.White)) {
+                    SolidElement(
+                        Modifier
+                            .offset(150.dp, 150.dp)
+                            .then(
+                                if (explicit) {
+                                    Modifier.kapowSkeleton(true, RectangleShape, gray, shimmer = false)
+                                } else {
+                                    Modifier.kapowThemedSkeleton(true, RectangleShape, shimmer = false)
+                                },
+                            ),
+                    )
+                }
+            }
+            if (provided == null) {
+                content()
+            } else {
+                CompositionLocalProvider(LocalKapowColors provides provided) { content() }
+            }
+        }
+    }
+
+    @Test
+    fun aThemedSkeletonTakesItsColorFromThePalette() =
+        runEffectTest {
+            paletteScene(palette, explicit = false)
+            mainClock.advanceTimeBy(100)
+            assertEquals(palette.skeleton, capture().colorAt(200, 200))
+        }
+
+    @Test
+    fun aThemedSkeletonWithoutAPaletteKeepsTheBuiltInColor() =
+        runEffectTest {
+            paletteScene(null, explicit = false)
+            mainClock.advanceTimeBy(100)
+            assertEquals(KapowDefaults.colors.skeleton, capture().colorAt(200, 200))
+        }
+
+    @Test
+    fun anExplicitColorWinsOverThePalette() =
+        runEffectTest {
+            paletteScene(palette, explicit = true)
+            mainClock.advanceTimeBy(100)
+            assertEquals(gray, capture().colorAt(200, 200))
         }
 
     @Test

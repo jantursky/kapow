@@ -375,6 +375,28 @@ abstract class com.jantursky.kapow/ProgressEffect { // com.jantursky.kapow/Progr
     }
 }
 
+final class com.jantursky.kapow/KapowColors { // com.jantursky.kapow/KapowColors|null[0]
+    constructor <init>(androidx.compose.ui.graphics/Color, androidx.compose.ui.graphics/Color, kotlin.collections/List<androidx.compose.ui.graphics/Color>, androidx.compose.ui.graphics/Color) // com.jantursky.kapow/KapowColors.<init>|<init>(androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.Color;kotlin.collections.List<androidx.compose.ui.graphics.Color>;androidx.compose.ui.graphics.Color){}[0]
+
+    final val heart // com.jantursky.kapow/KapowColors.heart|{}heart[0]
+        final fun <get-heart>(): androidx.compose.ui.graphics/Color // com.jantursky.kapow/KapowColors.heart.<get-heart>|<get-heart>(){}[0]
+    final val particles // com.jantursky.kapow/KapowColors.particles|{}particles[0]
+        final fun <get-particles>(): kotlin.collections/List<androidx.compose.ui.graphics/Color> // com.jantursky.kapow/KapowColors.particles.<get-particles>|<get-particles>(){}[0]
+    final val skeleton // com.jantursky.kapow/KapowColors.skeleton|{}skeleton[0]
+        final fun <get-skeleton>(): androidx.compose.ui.graphics/Color // com.jantursky.kapow/KapowColors.skeleton.<get-skeleton>|<get-skeleton>(){}[0]
+    final val skeletonShimmer // com.jantursky.kapow/KapowColors.skeletonShimmer|{}skeletonShimmer[0]
+        final fun <get-skeletonShimmer>(): androidx.compose.ui.graphics/Color // com.jantursky.kapow/KapowColors.skeletonShimmer.<get-skeletonShimmer>|<get-skeletonShimmer>(){}[0]
+
+    final fun component1(): androidx.compose.ui.graphics/Color // com.jantursky.kapow/KapowColors.component1|component1(){}[0]
+    final fun component2(): androidx.compose.ui.graphics/Color // com.jantursky.kapow/KapowColors.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/List<androidx.compose.ui.graphics/Color> // com.jantursky.kapow/KapowColors.component3|component3(){}[0]
+    final fun component4(): androidx.compose.ui.graphics/Color // com.jantursky.kapow/KapowColors.component4|component4(){}[0]
+    final fun copy(androidx.compose.ui.graphics/Color = ..., androidx.compose.ui.graphics/Color = ..., kotlin.collections/List<androidx.compose.ui.graphics/Color> = ..., androidx.compose.ui.graphics/Color = ...): com.jantursky.kapow/KapowColors // com.jantursky.kapow/KapowColors.copy|copy(androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.Color;kotlin.collections.List<androidx.compose.ui.graphics.Color>;androidx.compose.ui.graphics.Color){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.jantursky.kapow/KapowColors.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.jantursky.kapow/KapowColors.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.jantursky.kapow/KapowColors.toString|toString(){}[0]
+}
+
 final class com.jantursky.kapow/KapowEnter { // com.jantursky.kapow/KapowEnter|null[0]
     final fun delay(kotlin.time/Duration): com.jantursky.kapow/KapowEnter // com.jantursky.kapow/KapowEnter.delay|delay(kotlin.time.Duration){}[0]
     final fun easing(androidx.compose.animation.core/Easing): com.jantursky.kapow/KapowEnter // com.jantursky.kapow/KapowEnter.easing|easing(androidx.compose.animation.core.Easing){}[0]
@@ -474,13 +496,21 @@ final class com.jantursky.kapow/KapowTrigger { // com.jantursky.kapow/KapowTrigg
 }
 
 final class com.jantursky.kapow/ParticlePhysics { // com.jantursky.kapow/ParticlePhysics|null[0]
+    final fun copy(kotlin/Float? = ..., kotlin/Float? = ..., kotlin.ranges/ClosedFloatingPointRange<kotlin/Float>? = ..., kotlin/Float? = ..., kotlin/Float? = ..., kotlin.ranges/ClosedFloatingPointRange<kotlin/Float>? = ..., kotlin.ranges/ClosedFloatingPointRange<kotlin/Float>? = ..., kotlin.ranges/ClosedFloatingPointRange<kotlin/Float>? = ..., kotlin/Float? = ..., kotlin/Float? = ..., androidx.compose.animation.core/Easing? = ..., com.jantursky.kapow/EmissionArea? = ..., androidx.compose.ui.graphics/BlendMode? = ..., com.jantursky.kapow/ColorPick? = ...): com.jantursky.kapow/ParticlePhysics // com.jantursky.kapow/ParticlePhysics.copy|copy(kotlin.Float?;kotlin.Float?;kotlin.ranges.ClosedFloatingPointRange<kotlin.Float>?;kotlin.Float?;kotlin.Float?;kotlin.ranges.ClosedFloatingPointRange<kotlin.Float>?;kotlin.ranges.ClosedFloatingPointRange<kotlin.Float>?;kotlin.ranges.ClosedFloatingPointRange<kotlin.Float>?;kotlin.Float?;kotlin.Float?;androidx.compose.animation.core.Easing?;com.jantursky.kapow.EmissionArea?;androidx.compose.ui.graphics.BlendMode?;com.jantursky.kapow.ColorPick?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // com.jantursky.kapow/ParticlePhysics.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // com.jantursky.kapow/ParticlePhysics.hashCode|hashCode(){}[0]
+    final fun merge(com.jantursky.kapow/ParticlePhysics): com.jantursky.kapow/ParticlePhysics // com.jantursky.kapow/ParticlePhysics.merge|merge(com.jantursky.kapow.ParticlePhysics){}[0]
     final fun toString(): kotlin/String // com.jantursky.kapow/ParticlePhysics.toString|toString(){}[0]
 
     final object Companion { // com.jantursky.kapow/ParticlePhysics.Companion|null[0]
         final val Default // com.jantursky.kapow/ParticlePhysics.Companion.Default|{}Default[0]
             final fun <get-Default>(): com.jantursky.kapow/ParticlePhysics // com.jantursky.kapow/ParticlePhysics.Companion.Default.<get-Default>|<get-Default>(){}[0]
+        final val Explode // com.jantursky.kapow/ParticlePhysics.Companion.Explode|{}Explode[0]
+            final fun <get-Explode>(): com.jantursky.kapow/ParticlePhysics // com.jantursky.kapow/ParticlePhysics.Companion.Explode.<get-Explode>|<get-Explode>(){}[0]
+        final val Float // com.jantursky.kapow/ParticlePhysics.Companion.Float|{}Float[0]
+            final fun <get-Float>(): com.jantursky.kapow/ParticlePhysics // com.jantursky.kapow/ParticlePhysics.Companion.Float.<get-Float>|<get-Float>(){}[0]
+        final val Fountain // com.jantursky.kapow/ParticlePhysics.Companion.Fountain|{}Fountain[0]
+            final fun <get-Fountain>(): com.jantursky.kapow/ParticlePhysics // com.jantursky.kapow/ParticlePhysics.Companion.Fountain.<get-Fountain>|<get-Fountain>(){}[0]
 
         final fun of(kotlin/Float? = ..., kotlin/Float? = ..., kotlin.ranges/ClosedFloatingPointRange<kotlin/Float>? = ..., kotlin/Float? = ..., kotlin/Float? = ..., kotlin.ranges/ClosedFloatingPointRange<kotlin/Float>? = ..., kotlin.ranges/ClosedFloatingPointRange<kotlin/Float>? = ..., kotlin.ranges/ClosedFloatingPointRange<kotlin/Float>? = ..., kotlin/Float? = ..., kotlin/Float? = ..., androidx.compose.animation.core/Easing? = ..., com.jantursky.kapow/EmissionArea? = ..., androidx.compose.ui.graphics/BlendMode? = ..., com.jantursky.kapow/ColorPick? = ...): com.jantursky.kapow/ParticlePhysics // com.jantursky.kapow/ParticlePhysics.Companion.of|of(kotlin.Float?;kotlin.Float?;kotlin.ranges.ClosedFloatingPointRange<kotlin.Float>?;kotlin.Float?;kotlin.Float?;kotlin.ranges.ClosedFloatingPointRange<kotlin.Float>?;kotlin.ranges.ClosedFloatingPointRange<kotlin.Float>?;kotlin.ranges.ClosedFloatingPointRange<kotlin.Float>?;kotlin.Float?;kotlin.Float?;androidx.compose.animation.core.Easing?;com.jantursky.kapow.EmissionArea?;androidx.compose.ui.graphics.BlendMode?;com.jantursky.kapow.ColorPick?){}[0]
     }
@@ -635,6 +665,11 @@ sealed class com.jantursky.kapow/PulseStyle { // com.jantursky.kapow/PulseStyle|
     }
 }
 
+final object com.jantursky.kapow/KapowDefaults { // com.jantursky.kapow/KapowDefaults|null[0]
+    final val colors // com.jantursky.kapow/KapowDefaults.colors|{}colors[0]
+        final fun <get-colors>(): com.jantursky.kapow/KapowColors // com.jantursky.kapow/KapowDefaults.colors.<get-colors>|<get-colors>(){}[0]
+}
+
 final object com.jantursky.kapow/KapowStagger { // com.jantursky.kapow/KapowStagger|null[0]
     final fun delay(kotlin/Int, kotlin.time/Duration = ..., kotlin.time/Duration = ...): kotlin.time/Duration // com.jantursky.kapow/KapowStagger.delay|delay(kotlin.Int;kotlin.time.Duration;kotlin.time.Duration){}[0]
 }
@@ -642,6 +677,8 @@ final object com.jantursky.kapow/KapowStagger { // com.jantursky.kapow/KapowStag
 final const val com.jantursky.kapow/KapowWcagMaxFlashesPerSecond // com.jantursky.kapow/KapowWcagMaxFlashesPerSecond|{}KapowWcagMaxFlashesPerSecond[0]
     final fun <get-KapowWcagMaxFlashesPerSecond>(): kotlin/Int // com.jantursky.kapow/KapowWcagMaxFlashesPerSecond.<get-KapowWcagMaxFlashesPerSecond>|<get-KapowWcagMaxFlashesPerSecond>(){}[0]
 
+final val com.jantursky.kapow/LocalKapowColors // com.jantursky.kapow/LocalKapowColors|{}LocalKapowColors[0]
+    final fun <get-LocalKapowColors>(): androidx.compose.runtime/ProvidableCompositionLocal<com.jantursky.kapow/KapowColors> // com.jantursky.kapow/LocalKapowColors.<get-LocalKapowColors>|<get-LocalKapowColors>(){}[0]
 final val com.jantursky.kapow/LocalKapowEffects // com.jantursky.kapow/LocalKapowEffects|{}LocalKapowEffects[0]
     final fun <get-LocalKapowEffects>(): androidx.compose.runtime/ProvidableCompositionLocal<kotlin/Boolean> // com.jantursky.kapow/LocalKapowEffects.<get-LocalKapowEffects>|<get-LocalKapowEffects>(){}[0]
 final val com.jantursky.kapow/LocalKapowFeedback // com.jantursky.kapow/LocalKapowFeedback|{}LocalKapowFeedback[0]
@@ -656,6 +693,8 @@ final val com.jantursky.kapow/com_jantursky_kapow_EmissionArea$stableprop // com
 final val com.jantursky.kapow/com_jantursky_kapow_EmissionArea_Edge$stableprop // com.jantursky.kapow/com_jantursky_kapow_EmissionArea_Edge$stableprop|#static{}com_jantursky_kapow_EmissionArea_Edge$stableprop[0]
 final val com.jantursky.kapow/com_jantursky_kapow_EmissionArea_Point$stableprop // com.jantursky.kapow/com_jantursky_kapow_EmissionArea_Point$stableprop|#static{}com_jantursky_kapow_EmissionArea_Point$stableprop[0]
 final val com.jantursky.kapow/com_jantursky_kapow_EmissionArea_Rect$stableprop // com.jantursky.kapow/com_jantursky_kapow_EmissionArea_Rect$stableprop|#static{}com_jantursky_kapow_EmissionArea_Rect$stableprop[0]
+final val com.jantursky.kapow/com_jantursky_kapow_KapowColors$stableprop // com.jantursky.kapow/com_jantursky_kapow_KapowColors$stableprop|#static{}com_jantursky_kapow_KapowColors$stableprop[0]
+final val com.jantursky.kapow/com_jantursky_kapow_KapowDefaults$stableprop // com.jantursky.kapow/com_jantursky_kapow_KapowDefaults$stableprop|#static{}com_jantursky_kapow_KapowDefaults$stableprop[0]
 final val com.jantursky.kapow/com_jantursky_kapow_KapowEnter$stableprop // com.jantursky.kapow/com_jantursky_kapow_KapowEnter$stableprop|#static{}com_jantursky_kapow_KapowEnter$stableprop[0]
 final val com.jantursky.kapow/com_jantursky_kapow_KapowExit$stableprop // com.jantursky.kapow/com_jantursky_kapow_KapowExit$stableprop|#static{}com_jantursky_kapow_KapowExit$stableprop[0]
 final val com.jantursky.kapow/com_jantursky_kapow_KapowFeedbackEvent$stableprop // com.jantursky.kapow/com_jantursky_kapow_KapowFeedbackEvent$stableprop|#static{}com_jantursky_kapow_KapowFeedbackEvent$stableprop[0]
@@ -708,6 +747,7 @@ final fun (androidx.compose.ui/Modifier).com.jantursky.kapow/conditionalEffect(k
 final fun (androidx.compose.ui/Modifier).com.jantursky.kapow/edgeEffect(kotlin/Boolean, com.jantursky.kapow/KapowEdge, com.jantursky.kapow/ChangeEffect, kotlin/Boolean = ..., com.jantursky.kapow/KapowFeedbackEvent? = ..., kotlin/Boolean = ...): androidx.compose.ui/Modifier // com.jantursky.kapow/edgeEffect|edgeEffect@androidx.compose.ui.Modifier(kotlin.Boolean;com.jantursky.kapow.KapowEdge;com.jantursky.kapow.ChangeEffect;kotlin.Boolean;com.jantursky.kapow.KapowFeedbackEvent?;kotlin.Boolean){}[0]
 final fun (androidx.compose.ui/Modifier).com.jantursky.kapow/kapowSkeleton(kotlin/Boolean, androidx.compose.ui.graphics/Shape = ..., androidx.compose.ui.graphics/Color = ..., kotlin/Boolean = ..., androidx.compose.ui.graphics/Color = ..., kotlin/Float = ..., kotlin.time/Duration = ..., kotlin.time/Duration = ..., androidx.compose.animation.core/Easing = ...): androidx.compose.ui/Modifier // com.jantursky.kapow/kapowSkeleton|kapowSkeleton@androidx.compose.ui.Modifier(kotlin.Boolean;androidx.compose.ui.graphics.Shape;androidx.compose.ui.graphics.Color;kotlin.Boolean;androidx.compose.ui.graphics.Color;kotlin.Float;kotlin.time.Duration;kotlin.time.Duration;androidx.compose.animation.core.Easing){}[0]
 final fun (androidx.compose.ui/Modifier).com.jantursky.kapow/kapowSkeleton(kotlin/Boolean, androidx.compose.ui.graphics/Shape = ..., androidx.compose.ui.graphics/Color = ..., kotlin/Boolean = ..., androidx.compose.ui.graphics/Color = ..., kotlin/Float = ..., kotlin.time/Duration = ..., kotlin.time/Duration = ..., androidx.compose.animation.core/Easing = ..., kotlin/String? = ...): androidx.compose.ui/Modifier // com.jantursky.kapow/kapowSkeleton|kapowSkeleton@androidx.compose.ui.Modifier(kotlin.Boolean;androidx.compose.ui.graphics.Shape;androidx.compose.ui.graphics.Color;kotlin.Boolean;androidx.compose.ui.graphics.Color;kotlin.Float;kotlin.time.Duration;kotlin.time.Duration;androidx.compose.animation.core.Easing;kotlin.String?){}[0]
+final fun (androidx.compose.ui/Modifier).com.jantursky.kapow/kapowThemedSkeleton(kotlin/Boolean, androidx.compose.ui.graphics/Shape = ..., kotlin/Boolean = ..., kotlin/Float = ..., kotlin.time/Duration = ..., kotlin.time/Duration = ..., androidx.compose.animation.core/Easing = ..., kotlin/String? = ...): androidx.compose.ui/Modifier // com.jantursky.kapow/kapowThemedSkeleton|kapowThemedSkeleton@androidx.compose.ui.Modifier(kotlin.Boolean;androidx.compose.ui.graphics.Shape;kotlin.Boolean;kotlin.Float;kotlin.time.Duration;kotlin.time.Duration;androidx.compose.animation.core.Easing;kotlin.String?){}[0]
 final fun (androidx.compose.ui/Modifier).com.jantursky.kapow/kapowTilt(kotlin/Float = ..., androidx.compose.ui.graphics/Color? = ..., kotlin/Boolean = ..., androidx.compose.ui.unit/Dp = ..., kotlin/Float = ...): androidx.compose.ui/Modifier // com.jantursky.kapow/kapowTilt|kapowTilt@androidx.compose.ui.Modifier(kotlin.Float;androidx.compose.ui.graphics.Color?;kotlin.Boolean;androidx.compose.ui.unit.Dp;kotlin.Float){}[0]
 final fun (androidx.compose.ui/Modifier).com.jantursky.kapow/kapowTransition(androidx.compose.animation/AnimatedVisibilityScope, com.jantursky.kapow/KapowEnter?, com.jantursky.kapow/KapowExit?, com.jantursky.kapow/KapowFeedbackEvent?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): androidx.compose.ui/Modifier // com.jantursky.kapow/kapowTransition|kapowTransition@androidx.compose.ui.Modifier(androidx.compose.animation.AnimatedVisibilityScope;com.jantursky.kapow.KapowEnter?;com.jantursky.kapow.KapowExit?;com.jantursky.kapow.KapowFeedbackEvent?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun (androidx.compose.ui/Modifier).com.jantursky.kapow/progressEffect(com.jantursky.kapow/ProgressEffect, kotlin/Function0<kotlin/Float>): androidx.compose.ui/Modifier // com.jantursky.kapow/progressEffect|progressEffect@androidx.compose.ui.Modifier(com.jantursky.kapow.ProgressEffect;kotlin.Function0<kotlin.Float>){}[0]
@@ -727,6 +767,8 @@ final fun com.jantursky.kapow/com_jantursky_kapow_EmissionArea$stableprop_getter
 final fun com.jantursky.kapow/com_jantursky_kapow_EmissionArea_Edge$stableprop_getter(): kotlin/Int // com.jantursky.kapow/com_jantursky_kapow_EmissionArea_Edge$stableprop_getter|com_jantursky_kapow_EmissionArea_Edge$stableprop_getter(){}[0]
 final fun com.jantursky.kapow/com_jantursky_kapow_EmissionArea_Point$stableprop_getter(): kotlin/Int // com.jantursky.kapow/com_jantursky_kapow_EmissionArea_Point$stableprop_getter|com_jantursky_kapow_EmissionArea_Point$stableprop_getter(){}[0]
 final fun com.jantursky.kapow/com_jantursky_kapow_EmissionArea_Rect$stableprop_getter(): kotlin/Int // com.jantursky.kapow/com_jantursky_kapow_EmissionArea_Rect$stableprop_getter|com_jantursky_kapow_EmissionArea_Rect$stableprop_getter(){}[0]
+final fun com.jantursky.kapow/com_jantursky_kapow_KapowColors$stableprop_getter(): kotlin/Int // com.jantursky.kapow/com_jantursky_kapow_KapowColors$stableprop_getter|com_jantursky_kapow_KapowColors$stableprop_getter(){}[0]
+final fun com.jantursky.kapow/com_jantursky_kapow_KapowDefaults$stableprop_getter(): kotlin/Int // com.jantursky.kapow/com_jantursky_kapow_KapowDefaults$stableprop_getter|com_jantursky_kapow_KapowDefaults$stableprop_getter(){}[0]
 final fun com.jantursky.kapow/com_jantursky_kapow_KapowEnter$stableprop_getter(): kotlin/Int // com.jantursky.kapow/com_jantursky_kapow_KapowEnter$stableprop_getter|com_jantursky_kapow_KapowEnter$stableprop_getter(){}[0]
 final fun com.jantursky.kapow/com_jantursky_kapow_KapowExit$stableprop_getter(): kotlin/Int // com.jantursky.kapow/com_jantursky_kapow_KapowExit$stableprop_getter|com_jantursky_kapow_KapowExit$stableprop_getter(){}[0]
 final fun com.jantursky.kapow/com_jantursky_kapow_KapowFeedbackEvent$stableprop_getter(): kotlin/Int // com.jantursky.kapow/com_jantursky_kapow_KapowFeedbackEvent$stableprop_getter|com_jantursky_kapow_KapowFeedbackEvent$stableprop_getter(){}[0]

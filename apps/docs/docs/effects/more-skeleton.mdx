@@ -53,6 +53,18 @@ fun ProfileRow(avatar: Painter, name: String, loading: Boolean) {
 
 The placeholder is still, with no shimmer, and the reveal is a plain cross-fade.
 
+## Palette
+
+`Modifier.kapowThemedSkeleton` takes the same parameters except the two colours. Its colours come from `LocalKapowColors` in the composition, which defaults to `KapowDefaults.colors`. Provide your own palette above a screen to retint every themed skeleton inside it. `kapowSkeleton` keeps its own `color` and `shimmerColor` and ignores the palette.
+
+```kotlin
+CompositionLocalProvider(
+    LocalKapowColors provides KapowDefaults.colors.copy(skeleton = Color(0xFF2A2D36), skeletonShimmer = Color(0x33FFFFFF)),
+) {
+    Screen()
+}
+```
+
 ## Notes
 
 - An element that is first composed with `loading` set to false shows its content at once, with no placeholder and no reveal.

@@ -102,10 +102,78 @@ public class ParticlePhysics internal constructor(
             "lifetime=$lifetime, size=$size, spin=$spin, startScale=$startScale, endScale=$endScale, fade=$fade, " +
             "emission=$emission, blendMode=$blendMode, colorPick=$colorPick)"
 
+    /**
+     * A copy with the given parts changed. A part left out keeps this value's setting. A part cannot be cleared back
+     * to unset this way; use [of] to build one from scratch.
+     */
+    public fun copy(
+        direction: Float? = this.direction,
+        spread: Float? = this.spread,
+        speed: ClosedFloatingPointRange<Float>? = this.speed,
+        gravity: Float? = this.gravity,
+        drag: Float? = this.drag,
+        lifetime: ClosedFloatingPointRange<Float>? = this.lifetime,
+        size: ClosedFloatingPointRange<Float>? = this.size,
+        spin: ClosedFloatingPointRange<Float>? = this.spin,
+        startScale: Float? = this.startScale,
+        endScale: Float? = this.endScale,
+        fade: Easing? = this.fade,
+        emission: EmissionArea? = this.emission,
+        blendMode: BlendMode? = this.blendMode,
+        colorPick: ColorPick? = this.colorPick,
+    ): ParticlePhysics =
+        of(
+            direction = direction,
+            spread = spread,
+            speed = speed,
+            gravity = gravity,
+            drag = drag,
+            lifetime = lifetime,
+            size = size,
+            spin = spin,
+            startScale = startScale,
+            endScale = endScale,
+            fade = fade,
+            emission = emission,
+            blendMode = blendMode,
+            colorPick = colorPick,
+        )
+
+    /** A value that takes each part from [other] where [other] sets it, and keeps this value's part elsewhere. */
+    public fun merge(other: ParticlePhysics): ParticlePhysics =
+        copy(
+            direction = other.direction ?: direction,
+            spread = other.spread ?: spread,
+            speed = other.speed ?: speed,
+            gravity = other.gravity ?: gravity,
+            drag = other.drag ?: drag,
+            lifetime = other.lifetime ?: lifetime,
+            size = other.size ?: size,
+            spin = other.spin ?: spin,
+            startScale = other.startScale ?: startScale,
+            endScale = other.endScale ?: endScale,
+            fade = other.fade ?: fade,
+            emission = other.emission ?: emission,
+            blendMode = other.blendMode ?: blendMode,
+            colorPick = other.colorPick ?: colorPick,
+        )
+
     /** The ready-made [ParticlePhysics] values. */
     public companion object {
         /** Every part left to the effect. */
         public val Default: ParticlePhysics = of()
+
+        /** Particles launch upward in a narrow cone and fall back under gravity. */
+        public val Fountain: ParticlePhysics =
+            of(direction = -90f, spread = 30f, speed = 200f..400f, gravity = 600f)
+
+        /** Particles burst out in every direction and slow down quickly. */
+        public val Explode: ParticlePhysics =
+            of(direction = 0f, spread = 360f, speed = 250f..500f, drag = 0.4f)
+
+        /** Particles drift upward slowly and keep rising, like bubbles or embers. */
+        public val Float: ParticlePhysics =
+            of(direction = -90f, spread = 60f, speed = 20f..50f, gravity = -40f, drag = 0.8f)
 
         /**
          * @param direction the middle of the launch cone.

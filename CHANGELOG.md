@@ -4,6 +4,13 @@ All notable changes to `io.github.jantursky:kapow` and its companion artifacts a
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-11-30
+
+### Added
+
+- `LocalKapowColors`, `KapowColors` and `KapowDefaults`: a palette for Kapow's themed helpers. `Modifier.kapowThemedSkeleton` takes its colours from the palette, so one provider retints every themed skeleton below it. `kapowSkeleton` and every effect keep their own colour arguments, which win over the palette.
+- `ParticlePhysics.copy(...)` and `merge(other)`, and the `Fountain`, `Explode` and `Float` presets.
+
 ## [1.7.0] - 2026-11-25
 
 ### Added
@@ -106,7 +113,8 @@ All notable changes to `io.github.jantursky:kapow` and its companion artifacts a
 - `kapow-multihaptic` (`io.github.jantursky:kapow-multihaptic`): `rememberMultihapticFeedback()` plays feedback events as haptics through multihaptic.
 - Targets: Android (minSdk 23), iOS, JVM and wasmJs. The core needs only Compose runtime, foundation, UI and animation. Not yet checked on an Android or iOS device, or in Firefox and Safari.
 
-[Unreleased]: https://github.com/jantursky/kapow/compare/1.7.0...HEAD
+[Unreleased]: https://github.com/jantursky/kapow/compare/1.8.0...HEAD
+[1.8.0]: https://github.com/jantursky/kapow/compare/1.7.0...1.8.0
 [1.7.0]: https://github.com/jantursky/kapow/compare/1.6.0...1.7.0
 [1.6.0]: https://github.com/jantursky/kapow/compare/1.5.0...1.6.0
 [1.5.0]: https://github.com/jantursky/kapow/compare/1.4.0...1.5.0

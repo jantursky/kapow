@@ -92,6 +92,42 @@ class ParticlePhysicsTest {
         assertFailsWith<IllegalArgumentException> { ParticlePhysics.of(endScale = -1f) }
     }
 
+    @Test
+    fun copyChangesOnlyTheNamedParts() {
+        val copied = ParticlePhysics.Explode.copy(gravity = 0f)
+        val expected = ParticlePhysics.of(direction = 0f, spread = 360f, speed = 250f..500f, drag = 0.4f, gravity = 0f)
+        assertEquals(expected, copied)
+        assertEquals(
+            ParticlePhysics.Explode,
+            ParticlePhysics.Explode.copy(),
+            "a copy with no changes is the same settings",
+        )
+    }
+
+    @Test
+    fun mergeTakesEachSetPartFromTheOther() {
+        val merged = ParticlePhysics.Fountain.merge(ParticlePhysics.of(lifetime = 1f..2f, gravity = 10f))
+        val expected =
+            ParticlePhysics.of(direction = -90f, spread = 30f, speed = 200f..400f, gravity = 10f, lifetime = 1f..2f)
+        assertEquals(expected, merged)
+    }
+
+    @Test
+    fun presetsEqualTheirOwnSettings() {
+        assertEquals(
+            ParticlePhysics.of(direction = -90f, spread = 30f, speed = 200f..400f, gravity = 600f),
+            ParticlePhysics.Fountain,
+        )
+        assertEquals(
+            ParticlePhysics.of(direction = 0f, spread = 360f, speed = 250f..500f, drag = 0.4f),
+            ParticlePhysics.Explode,
+        )
+        assertEquals(
+            ParticlePhysics.of(direction = -90f, spread = 60f, speed = 20f..50f, gravity = -40f, drag = 0.8f),
+            ParticlePhysics.Float,
+        )
+    }
+
     private fun EmissionArea.offsetsFor(
         area: Size,
         direction: LayoutDirection = LayoutDirection.Ltr,

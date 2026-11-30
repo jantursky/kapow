@@ -293,9 +293,37 @@ public final class com/jantursky/kapow/KapowAnnounce : java/lang/Enum {
 	public static fun values ()[Lcom/jantursky/kapow/KapowAnnounce;
 }
 
+public final class com/jantursky/kapow/KapowColors {
+	public static final field $stable I
+	public synthetic fun <init> (JJLjava/util/List;JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-0d7_KjU ()J
+	public final fun component2-0d7_KjU ()J
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4-0d7_KjU ()J
+	public final fun copy-JLJoQG0 (JJLjava/util/List;J)Lcom/jantursky/kapow/KapowColors;
+	public static synthetic fun copy-JLJoQG0$default (Lcom/jantursky/kapow/KapowColors;JJLjava/util/List;JILjava/lang/Object;)Lcom/jantursky/kapow/KapowColors;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeart-0d7_KjU ()J
+	public final fun getParticles ()Ljava/util/List;
+	public final fun getSkeleton-0d7_KjU ()J
+	public final fun getSkeletonShimmer-0d7_KjU ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jantursky/kapow/KapowColorsKt {
+	public static final fun getLocalKapowColors ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
 public final class com/jantursky/kapow/KapowCounterKt {
 	public static final fun KapowCounter-Q4fo6ws (JLandroidx/compose/ui/Modifier;Landroidx/compose/ui/text/TextStyle;Lcom/jantursky/kapow/CounterMode;Lkotlin/jvm/functions/Function1;JLandroidx/compose/animation/core/Easing;Lcom/jantursky/kapow/KapowAnnounce;Landroidx/compose/runtime/Composer;II)V
 	public static final synthetic fun KapowCounter-uXu1xCo (JLandroidx/compose/ui/Modifier;Landroidx/compose/ui/text/TextStyle;Lcom/jantursky/kapow/CounterMode;Lkotlin/jvm/functions/Function1;JLandroidx/compose/animation/core/Easing;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/jantursky/kapow/KapowDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/jantursky/kapow/KapowDefaults;
+	public final fun getColors ()Lcom/jantursky/kapow/KapowColors;
 }
 
 public final class com/jantursky/kapow/KapowEdge : java/lang/Enum {
@@ -570,6 +598,8 @@ public final class com/jantursky/kapow/KapowSkeletonKt {
 	public static synthetic fun kapowSkeleton-ZbVJ3Wg$default (Landroidx/compose/ui/Modifier;ZLandroidx/compose/ui/graphics/Shape;JZJFJJLandroidx/compose/animation/core/Easing;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 	public static final fun kapowSkeleton-hieETsI (Landroidx/compose/ui/Modifier;ZLandroidx/compose/ui/graphics/Shape;JZJFJJLandroidx/compose/animation/core/Easing;Ljava/lang/String;)Landroidx/compose/ui/Modifier;
 	public static synthetic fun kapowSkeleton-hieETsI$default (Landroidx/compose/ui/Modifier;ZLandroidx/compose/ui/graphics/Shape;JZJFJJLandroidx/compose/animation/core/Easing;Ljava/lang/String;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+	public static final fun kapowThemedSkeleton-D8iYrqQ (Landroidx/compose/ui/Modifier;ZLandroidx/compose/ui/graphics/Shape;ZFJJLandroidx/compose/animation/core/Easing;Ljava/lang/String;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun kapowThemedSkeleton-D8iYrqQ$default (Landroidx/compose/ui/Modifier;ZLandroidx/compose/ui/graphics/Shape;ZFJJLandroidx/compose/animation/core/Easing;Ljava/lang/String;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 }
 
 public final class com/jantursky/kapow/KapowStagger {
@@ -625,13 +655,19 @@ public final class com/jantursky/kapow/ParticleContent$Companion {
 public final class com/jantursky/kapow/ParticlePhysics {
 	public static final field $stable I
 	public static final field Companion Lcom/jantursky/kapow/ParticlePhysics$Companion;
+	public final fun copy-ed3DKvw (Ljava/lang/Float;Ljava/lang/Float;Lkotlin/ranges/ClosedFloatingPointRange;Ljava/lang/Float;Ljava/lang/Float;Lkotlin/ranges/ClosedFloatingPointRange;Lkotlin/ranges/ClosedFloatingPointRange;Lkotlin/ranges/ClosedFloatingPointRange;Ljava/lang/Float;Ljava/lang/Float;Landroidx/compose/animation/core/Easing;Lcom/jantursky/kapow/EmissionArea;Landroidx/compose/ui/graphics/BlendMode;Lcom/jantursky/kapow/ColorPick;)Lcom/jantursky/kapow/ParticlePhysics;
+	public static synthetic fun copy-ed3DKvw$default (Lcom/jantursky/kapow/ParticlePhysics;Ljava/lang/Float;Ljava/lang/Float;Lkotlin/ranges/ClosedFloatingPointRange;Ljava/lang/Float;Ljava/lang/Float;Lkotlin/ranges/ClosedFloatingPointRange;Lkotlin/ranges/ClosedFloatingPointRange;Lkotlin/ranges/ClosedFloatingPointRange;Ljava/lang/Float;Ljava/lang/Float;Landroidx/compose/animation/core/Easing;Lcom/jantursky/kapow/EmissionArea;Landroidx/compose/ui/graphics/BlendMode;Lcom/jantursky/kapow/ColorPick;ILjava/lang/Object;)Lcom/jantursky/kapow/ParticlePhysics;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
+	public final fun merge (Lcom/jantursky/kapow/ParticlePhysics;)Lcom/jantursky/kapow/ParticlePhysics;
 	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/jantursky/kapow/ParticlePhysics$Companion {
 	public final fun getDefault ()Lcom/jantursky/kapow/ParticlePhysics;
+	public final fun getExplode ()Lcom/jantursky/kapow/ParticlePhysics;
+	public final fun getFloat ()Lcom/jantursky/kapow/ParticlePhysics;
+	public final fun getFountain ()Lcom/jantursky/kapow/ParticlePhysics;
 	public final fun of-ed3DKvw (Ljava/lang/Float;Ljava/lang/Float;Lkotlin/ranges/ClosedFloatingPointRange;Ljava/lang/Float;Ljava/lang/Float;Lkotlin/ranges/ClosedFloatingPointRange;Lkotlin/ranges/ClosedFloatingPointRange;Lkotlin/ranges/ClosedFloatingPointRange;Ljava/lang/Float;Ljava/lang/Float;Landroidx/compose/animation/core/Easing;Lcom/jantursky/kapow/EmissionArea;Landroidx/compose/ui/graphics/BlendMode;Lcom/jantursky/kapow/ColorPick;)Lcom/jantursky/kapow/ParticlePhysics;
 	public static synthetic fun of-ed3DKvw$default (Lcom/jantursky/kapow/ParticlePhysics$Companion;Ljava/lang/Float;Ljava/lang/Float;Lkotlin/ranges/ClosedFloatingPointRange;Ljava/lang/Float;Ljava/lang/Float;Lkotlin/ranges/ClosedFloatingPointRange;Lkotlin/ranges/ClosedFloatingPointRange;Lkotlin/ranges/ClosedFloatingPointRange;Ljava/lang/Float;Ljava/lang/Float;Landroidx/compose/animation/core/Easing;Lcom/jantursky/kapow/EmissionArea;Landroidx/compose/ui/graphics/BlendMode;Lcom/jantursky/kapow/ColorPick;ILjava/lang/Object;)Lcom/jantursky/kapow/ParticlePhysics;
 }
