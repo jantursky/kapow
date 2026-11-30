@@ -22,8 +22,10 @@ public abstract class com/jantursky/kapow/ChangeEffect {
 	public final fun delay-LRDsOJo (J)Lcom/jantursky/kapow/ChangeEffect;
 	public final fun reducedMotion (Lcom/jantursky/kapow/ReducedMotionMode;)Lcom/jantursky/kapow/ChangeEffect;
 	public final fun speed (F)Lcom/jantursky/kapow/ChangeEffect;
+	public final fun then (Lcom/jantursky/kapow/ChangeEffect;)Lcom/jantursky/kapow/ChangeEffect;
 	public final fun times-HG0u8IE (IJ)Lcom/jantursky/kapow/ChangeEffect;
 	public static synthetic fun times-HG0u8IE$default (Lcom/jantursky/kapow/ChangeEffect;IJILjava/lang/Object;)Lcom/jantursky/kapow/ChangeEffect;
+	public final fun together (Lcom/jantursky/kapow/ChangeEffect;)Lcom/jantursky/kapow/ChangeEffect;
 }
 
 public final class com/jantursky/kapow/ChangeEffect$Companion {
@@ -69,6 +71,7 @@ public final class com/jantursky/kapow/ChangeEffect$Companion {
 	public static synthetic fun rise$default (Lcom/jantursky/kapow/ChangeEffect$Companion;Lcom/jantursky/kapow/ParticleContent;ILjava/lang/Object;)Lcom/jantursky/kapow/ChangeEffect;
 	public final fun rise-YYBru80 (Lcom/jantursky/kapow/ParticleContent;FJFFJFFLandroidx/compose/animation/core/Easing;Lkotlin/jvm/functions/Function1;J)Lcom/jantursky/kapow/ChangeEffect;
 	public static synthetic fun rise-YYBru80$default (Lcom/jantursky/kapow/ChangeEffect$Companion;Lcom/jantursky/kapow/ParticleContent;FJFFJFFLandroidx/compose/animation/core/Easing;Lkotlin/jvm/functions/Function1;JILjava/lang/Object;)Lcom/jantursky/kapow/ChangeEffect;
+	public final fun sequence ([Lcom/jantursky/kapow/ChangeEffect;)Lcom/jantursky/kapow/ChangeEffect;
 	public final fun shake-4aobFew (Lcom/jantursky/kapow/ShakeAxis;FIFJFLandroidx/compose/animation/core/Easing;)Lcom/jantursky/kapow/ChangeEffect;
 	public static synthetic fun shake-4aobFew$default (Lcom/jantursky/kapow/ChangeEffect$Companion;Lcom/jantursky/kapow/ShakeAxis;FIFJFLandroidx/compose/animation/core/Easing;ILjava/lang/Object;)Lcom/jantursky/kapow/ChangeEffect;
 	public final synthetic fun shine-O7O2-qc (FJJ)Lcom/jantursky/kapow/ChangeEffect;
@@ -220,17 +223,25 @@ public final class com/jantursky/kapow/EdgeSide : java/lang/Enum {
 
 public final class com/jantursky/kapow/EffectModifiersKt {
 	public static final fun changeEffect (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/interaction/InteractionSource;Lcom/jantursky/kapow/KapowInteraction;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;)Landroidx/compose/ui/Modifier;
+	public static final fun changeEffect (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/interaction/InteractionSource;Lcom/jantursky/kapow/KapowInteraction;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;Lkotlin/jvm/functions/Function0;)Landroidx/compose/ui/Modifier;
 	public static final fun changeEffect (Landroidx/compose/ui/Modifier;Lcom/jantursky/kapow/KapowTrigger;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;Z)Landroidx/compose/ui/Modifier;
+	public static final fun changeEffect (Landroidx/compose/ui/Modifier;Lcom/jantursky/kapow/KapowTrigger;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;ZLkotlin/jvm/functions/Function0;)Landroidx/compose/ui/Modifier;
 	public static final synthetic fun changeEffect (Landroidx/compose/ui/Modifier;Ljava/lang/Object;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;)Landroidx/compose/ui/Modifier;
 	public static final fun changeEffect (Landroidx/compose/ui/Modifier;Ljava/lang/Object;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;Z)Landroidx/compose/ui/Modifier;
+	public static final fun changeEffect (Landroidx/compose/ui/Modifier;Ljava/lang/Object;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;ZLkotlin/jvm/functions/Function0;)Landroidx/compose/ui/Modifier;
 	public static synthetic fun changeEffect$default (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/interaction/InteractionSource;Lcom/jantursky/kapow/KapowInteraction;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun changeEffect$default (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/interaction/InteractionSource;Lcom/jantursky/kapow/KapowInteraction;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 	public static synthetic fun changeEffect$default (Landroidx/compose/ui/Modifier;Lcom/jantursky/kapow/KapowTrigger;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun changeEffect$default (Landroidx/compose/ui/Modifier;Lcom/jantursky/kapow/KapowTrigger;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;ZLkotlin/jvm/functions/Function0;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 	public static synthetic fun changeEffect$default (Landroidx/compose/ui/Modifier;Ljava/lang/Object;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 	public static synthetic fun changeEffect$default (Landroidx/compose/ui/Modifier;Ljava/lang/Object;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun changeEffect$default (Landroidx/compose/ui/Modifier;Ljava/lang/Object;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;ZLkotlin/jvm/functions/Function0;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 	public static final fun conditionalEffect (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/interaction/InteractionSource;Lcom/jantursky/kapow/KapowInteraction;Lcom/jantursky/kapow/ConditionalEffect;)Landroidx/compose/ui/Modifier;
 	public static final fun conditionalEffect (Landroidx/compose/ui/Modifier;ZLcom/jantursky/kapow/ConditionalEffect;)Landroidx/compose/ui/Modifier;
 	public static final fun edgeEffect (Landroidx/compose/ui/Modifier;ZLcom/jantursky/kapow/KapowEdge;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;Z)Landroidx/compose/ui/Modifier;
+	public static final fun edgeEffect (Landroidx/compose/ui/Modifier;ZLcom/jantursky/kapow/KapowEdge;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;ZLkotlin/jvm/functions/Function0;)Landroidx/compose/ui/Modifier;
 	public static synthetic fun edgeEffect$default (Landroidx/compose/ui/Modifier;ZLcom/jantursky/kapow/KapowEdge;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun edgeEffect$default (Landroidx/compose/ui/Modifier;ZLcom/jantursky/kapow/KapowEdge;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;ZLkotlin/jvm/functions/Function0;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 	public static final fun progressEffect (Landroidx/compose/ui/Modifier;Lcom/jantursky/kapow/ProgressEffect;Lkotlin/jvm/functions/Function0;)Landroidx/compose/ui/Modifier;
 }
 

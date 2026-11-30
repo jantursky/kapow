@@ -150,6 +150,42 @@ fun Likes(likes: Int) {
 
 A count or a multiplier that is not positive, or a negative duration, throws when you build the effect.
 
+## Sequencing
+
+`then` plays a second effect after the first, and `together` plays an effect at the same time as the step before it. A step ends when its first effect has finished. Its other effects may still be running, and the next step starts then. One `cooldown` and one `times` budget apply to the whole chain, and a new change restarts it from its first step.
+
+`onFinished` tells you when the effect has ended: a chain has ended when its last step has. It also runs once when a new change restarts a run before it ends. `ChangeEffect.sequence(a, b, c)` is the same as `a.then(b).then(c)`.
+
+```kotlin
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.jantursky.kapow.ChangeEffect
+import com.jantursky.kapow.changeEffect
+
+@Composable
+fun Cart(count: Int, onSettled: () -> Unit) {
+    Box(
+        Modifier
+            .size(48.dp)
+            // One after the other: the glow starts when the spray has ended, then onSettled runs.
+            .changeEffect(count, ChangeEffect.spray().then(ChangeEffect.glow()), onFinished = onSettled),
+    )
+}
+
+@Composable
+fun Badge(count: Int) {
+    Box(
+        Modifier
+            .size(48.dp)
+            // At the same time: the glow and the hearts start together.
+            .changeEffect(count, ChangeEffect.glow().together(ChangeEffect.hearts())),
+    )
+}
+```
+
 ## Feedback
 
 Pass `feedback = KapowFeedbackEvent.ImpactLight` to ask for a haptic or a sound when the effect plays. It is also called under reduced motion. See [Feedback](/guides/feedback).

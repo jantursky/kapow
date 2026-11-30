@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import com.jantursky.kapow.effects.BurstRunner
+import com.jantursky.kapow.effects.ChainRunner
 import com.jantursky.kapow.effects.ColorFlashRunner
 import com.jantursky.kapow.effects.ConfettiPopRunner
 import com.jantursky.kapow.effects.FireworksRunner
@@ -94,10 +95,35 @@ public abstract class ChangeEffect internal constructor() {
     /** Chooses what the effect does under reduced motion, instead of its own fallback. */
     public fun reducedMotion(mode: ReducedMotionMode): ChangeEffect = tuned().copy(mode = mode)
 
+    /**
+     * Plays [next] after this effect on the same change, starting a new step. The first effect of a step decides when
+     * the next step starts: the step ends when that effect has finished, even if others of the step are still running.
+     * One [cooldown] and one [times] budget apply to the whole chain.
+     */
+    public fun then(next: ChangeEffect): ChangeEffect = Chain(stepsOrSelf() + listOf(listOf(next)))
+
+    /**
+     * Plays [other] at the same time as this effect, in the current step. The step ends when the first effect of the
+     * step has finished. See [then].
+     */
+    public fun together(other: ChangeEffect): ChangeEffect {
+        val steps = stepsOrSelf()
+        return Chain(steps.dropLast(1) + listOf(steps.last() + other))
+    }
+
+    /** This effect as steps of effects: a chain's own steps, or one step with this effect alone. */
+    private fun stepsOrSelf(): List<List<ChangeEffect>> = (this as? Chain)?.steps ?: listOf(listOf(this))
+
     private fun tuned(): Tuned = this as? Tuned ?: Tuned(this, null, 1, Duration.ZERO, 1f, null)
 
     /** The ready-made [ChangeEffect] values. */
     public companion object {
+        /** The [effects] played one after another, as if joined with [then]. Needs at least one effect. */
+        public fun sequence(vararg effects: ChangeEffect): ChangeEffect {
+            requireArg(effects.isNotEmpty(), "effects", "not be empty", effects.size)
+            return effects.reduce { joined, next -> joined.then(next) }
+        }
+
         /**
          * A burst of particles that fan upward from the element, grow, then fade. With reduced motion no particles
          * appear and the element brightens briefly instead.
@@ -1072,6 +1098,16 @@ public abstract class ChangeEffect internal constructor() {
 
         // The node unwraps delays and waits itself, so the wrapped effect's runner does the drawing.
         override fun createRunner(): ChangeRunner = effect.createRunner()
+    }
+
+    /** Effects played as steps: the effects of a step start together, and a step ends with its first effect. */
+    internal data class Chain(
+        val steps: List<List<ChangeEffect>>,
+    ) : ChangeEffect() {
+        override val cooldown: Duration get() = Duration.ZERO
+        override val isFlashing: Boolean get() = steps.any { step -> step.any { it.isFlashing } }
+
+        override fun createRunner(): ChangeRunner = ChainRunner(steps)
     }
 
     internal data class Tuned(

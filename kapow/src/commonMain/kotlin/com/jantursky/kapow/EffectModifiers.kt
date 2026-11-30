@@ -14,6 +14,7 @@ import com.jantursky.kapow.internal.EffectNode
 import com.jantursky.kapow.internal.InteractionFire
 import com.jantursky.kapow.internal.InteractionTracker
 import com.jantursky.kapow.internal.ProgressRunner
+import com.jantursky.kapow.internal.ScopedContext
 import com.jantursky.kapow.internal.TriggerFire
 import com.jantursky.kapow.internal.TriggerGate
 import com.jantursky.kapow.internal.TriggerSource
@@ -22,6 +23,7 @@ import com.jantursky.kapow.internal.awaitFrameTime
 import com.jantursky.kapow.internal.skipsForReducedMotion
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
@@ -114,6 +116,68 @@ public fun Modifier.edgeEffect(
 ): Modifier = this then ChangeEffectElement(condition, effect, isEnabled, feedback, playOnStart, edge, null)
 
 /**
+ * [changeEffect] for a value that also calls [onFinished] when the effect has finished: once every part of it has
+ * ended, or when a new change restarts it first. A [ChangeEffect.then] chain has finished when its last step has.
+ * [onFinished] is read when the effect ends, so a new lambda is the one called. A new lambda does not restart it.
+ */
+@Stable
+public fun Modifier.changeEffect(
+    value: Any?,
+    effect: ChangeEffect,
+    isEnabled: Boolean = true,
+    feedback: KapowFeedbackEvent? = null,
+    playOnStart: Boolean = false,
+    onFinished: () -> Unit,
+): Modifier = this then ChangeEffectElement(value, effect, isEnabled, feedback, playOnStart, null, null, onFinished)
+
+/** [changeEffect] for a [trigger] that also calls [onFinished] when the effect has finished. See the value overload. */
+@Stable
+public fun Modifier.changeEffect(
+    trigger: KapowTrigger,
+    effect: ChangeEffect,
+    isEnabled: Boolean = true,
+    feedback: KapowFeedbackEvent? = null,
+    playOnStart: Boolean = false,
+    onFinished: () -> Unit,
+): Modifier =
+    this then
+        ChangeEffectElement(Unit, effect, isEnabled, feedback, playOnStart, null, TriggerFire(trigger), onFinished)
+
+/** [changeEffect] for an interaction that also calls [onFinished] when the effect has finished. See the value overload. */
+@Stable
+public fun Modifier.changeEffect(
+    interactionSource: InteractionSource,
+    interaction: KapowInteraction,
+    effect: ChangeEffect,
+    isEnabled: Boolean = true,
+    feedback: KapowFeedbackEvent? = null,
+    onFinished: () -> Unit,
+): Modifier =
+    this then
+        ChangeEffectElement(
+            Unit,
+            effect,
+            isEnabled,
+            feedback,
+            false,
+            null,
+            InteractionFire(interactionSource, interaction),
+            onFinished,
+        )
+
+/** [edgeEffect] that also calls [onFinished] when the effect has finished. See the value overload of [changeEffect]. */
+@Stable
+public fun Modifier.edgeEffect(
+    condition: Boolean,
+    edge: KapowEdge,
+    effect: ChangeEffect,
+    isEnabled: Boolean = true,
+    feedback: KapowFeedbackEvent? = null,
+    playOnStart: Boolean = false,
+    onFinished: () -> Unit,
+): Modifier = this then ChangeEffectElement(condition, effect, isEnabled, feedback, playOnStart, edge, null, onFinished)
+
+/**
  * Keeps [effect] on while [condition] is true, starting on the first composition if it already is. When the
  * condition turns false the effect winds down and the element returns to its normal look.
  */
@@ -153,12 +217,13 @@ private data class ChangeEffectElement(
     val playOnStart: Boolean,
     val edge: KapowEdge?,
     val source: TriggerSource?,
+    val onFinished: (() -> Unit)? = null,
 ) : ModifierNodeElement<ChangeEffectNode>() {
     override fun create(): ChangeEffectNode =
-        ChangeEffectNode(value, effect, isEnabled, feedback, playOnStart, edge, source)
+        ChangeEffectNode(value, effect, isEnabled, feedback, playOnStart, edge, source, onFinished)
 
     override fun update(node: ChangeEffectNode) {
-        node.update(value, effect, isEnabled, feedback, playOnStart, edge, source)
+        node.update(value, effect, isEnabled, feedback, playOnStart, edge, source, onFinished)
     }
 
     override fun InspectorInfo.inspectableProperties() {
@@ -275,6 +340,7 @@ internal class ChangeEffectNode(
     private var playOnStart: Boolean,
     private var edge: KapowEdge?,
     private var source: TriggerSource?,
+    private var onFinished: (() -> Unit)?,
 ) : EffectNode<ChangeRunner>(effect.plan().effect.createRunner()) {
     private val gate = TriggerGate()
 
@@ -319,6 +385,7 @@ internal class ChangeEffectNode(
         playOnStart: Boolean,
         edge: KapowEdge?,
         source: TriggerSource?,
+        onFinished: (() -> Unit)?,
     ) {
         if (effect != this.effect) {
             this.effect = effect
@@ -327,6 +394,7 @@ internal class ChangeEffectNode(
         this.feedback = feedback
         this.isEnabled = isEnabled
         this.playOnStart = playOnStart
+        this.onFinished = onFinished
         this.edge = edge
         if (source != this.source) {
             this.source = source
@@ -367,7 +435,10 @@ internal class ChangeEffectNode(
             if (runner !== this@ChangeEffectNode.runner || !isEnabled) return@launch
             perform(event)
             runner.changedValue = changed
-            plan.play(runner, this@ChangeEffectNode)
+            // Waits for everything the play launched, so a chain or a repeated series is one run. A restart cancels
+            // the run in progress, and that still counts as its end.
+            coroutineScope { plan.play(runner, ScopedContext(this@ChangeEffectNode, this)) }
+            this@ChangeEffectNode.onFinished?.invoke()
         }
     }
 }

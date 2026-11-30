@@ -4,6 +4,13 @@ All notable changes to `io.github.jantursky:kapow` and its companion artifacts a
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-11-30
+
+### Added
+
+- `ChangeEffect.then`, `ChangeEffect.together` and `ChangeEffect.sequence` play change effects in order or at the same time from one change. A step ends when its first effect has finished, and one `cooldown` and one `times` budget apply to the whole chain.
+- `onFinished` on the `changeEffect` and `edgeEffect` overloads. It runs once when the effect, or a chain, has finished, including a run that a new change restarts.
+
 ## [1.8.0] - 2026-11-30
 
 ### Added
@@ -113,7 +120,8 @@ All notable changes to `io.github.jantursky:kapow` and its companion artifacts a
 - `kapow-multihaptic` (`io.github.jantursky:kapow-multihaptic`): `rememberMultihapticFeedback()` plays feedback events as haptics through multihaptic.
 - Targets: Android (minSdk 23), iOS, JVM and wasmJs. The core needs only Compose runtime, foundation, UI and animation. Not yet checked on an Android or iOS device, or in Firefox and Safari.
 
-[Unreleased]: https://github.com/jantursky/kapow/compare/1.8.0...HEAD
+[Unreleased]: https://github.com/jantursky/kapow/compare/1.9.0...HEAD
+[1.9.0]: https://github.com/jantursky/kapow/compare/1.8.0...1.9.0
 [1.8.0]: https://github.com/jantursky/kapow/compare/1.7.0...1.8.0
 [1.7.0]: https://github.com/jantursky/kapow/compare/1.6.0...1.7.0
 [1.6.0]: https://github.com/jantursky/kapow/compare/1.5.0...1.6.0
