@@ -32,7 +32,7 @@ jobs:
           version=$(sed -n 's/^VERSION_NAME=//p' gradle.properties)
           printf '<!doctype html><meta charset="utf-8"><title>Kapow %s API reference</title><meta http-equiv="refresh" content="0; url=html/index.html"><p>Kapow %s API reference. <a href="html/index.html">Open it</a>.</p>' "$version" "$version" > build/dokka/index.html
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: build/dokka
 
