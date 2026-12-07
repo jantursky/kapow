@@ -38,6 +38,11 @@ kotlin {
             api(libs.compose.ui)
             implementation(libs.compose.components.resources)
         }
+        jvmTest.dependencies {
+            implementation(kotlin("test"))
+            implementation(libs.compose.ui.test)
+            implementation(compose.desktop.currentOs)
+        }
     }
 }
 

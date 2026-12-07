@@ -137,6 +137,13 @@ val entries: List<Entry> =
             Example("DelayExample.kt") { DelayDemo() },
         ),
         Entry(
+            "change-tuning",
+            Group.Change,
+            "Tuning",
+            "Cooldown, times and reduced motion on any change effect.",
+            Example("ChangeTuningExample.kt") { ChangeTuningDemo() },
+        ),
+        Entry(
             "change-confetti-pop",
             Group.Change,
             "Confetti pop",
@@ -191,6 +198,13 @@ val entries: List<Entry> =
             "Glow",
             "Keeps a halo around the element while a condition holds.",
             Example("ConditionalGlowExample.kt") { ConditionalGlowDemo() },
+        ),
+        Entry(
+            "conditional-tuning",
+            Group.Conditional,
+            "Tuning",
+            "Fade-in and start delay on any conditional effect.",
+            Example("ConditionalTuningExample.kt") { ConditionalTuningDemo() },
         ),
         Entry(
             "conditional-push-down",
@@ -324,6 +338,13 @@ val entries: List<Entry> =
             "Iris",
             "A circular mask that opens with a progress value.",
             Example("ProgressIrisExample.kt") { ProgressIrisDemo() },
+        ),
+        Entry(
+            "progress-tuning",
+            Group.Progress,
+            "Tuning",
+            "Curve and smoothing on any progress effect.",
+            Example("ProgressTuningExample.kt") { ProgressTuningDemo() },
         ),
         Entry(
             "progress-fill",

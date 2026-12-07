@@ -18,8 +18,12 @@ import androidx.compose.ui.unit.dp
 import com.jantursky.kapow.KapowFeedbackEvent
 import com.jantursky.kapow.samples.design.KapowCaption
 import com.jantursky.kapow.samples.design.KapowEffectColors
+import com.jantursky.kapow.samples.design.KapowToggle
+import com.jantursky.kapow.samples.design.LabeledSlider
 import com.jantursky.kapow.samples.design.SegmentedControl
 import kotlin.math.roundToInt
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 
 /** The effect colors of the design system, as a choice. */
 internal enum class Swatch(
@@ -84,6 +88,31 @@ internal fun <T> ChoiceRow(
         SegmentedControl(options, selected, onSelect, label = text)
     }
 }
+
+/** A labeled slider for one numeric parameter, with [text] writing its current value. */
+@Composable
+internal fun ParameterControl(
+    label: String,
+    value: Float,
+    onChange: (Float) -> Unit,
+    range: ClosedFloatingPointRange<Float>,
+    text: (Float) -> String,
+) {
+    LabeledSlider(label, text(value), value, onChange, range)
+}
+
+/** A labeled on/off switch for one boolean parameter. */
+@Composable
+internal fun SwitchRow(
+    label: String,
+    checked: Boolean,
+    onChange: (Boolean) -> Unit,
+) {
+    KapowToggle(checked, onChange, label)
+}
+
+/** Whole milliseconds of a slider that holds them as a float. */
+internal fun Float.millis(): Duration = roundToInt().milliseconds
 
 internal fun Float.oneDecimal(): String = "${(this * 10).roundToInt() / 10f}"
 

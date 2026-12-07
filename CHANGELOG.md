@@ -4,6 +4,12 @@ All notable changes to `io.github.jantursky:kapow` and its companion artifacts a
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-08
+
+### Changed
+
+- The gallery has a Tuning page for change, progress and conditional effects with controls for `cooldown`, `times`, `reducedMotion`, `curve`, `smoothed`, `fadeIn` and `startDelay`. Its pills and switches have a 44 dp press area, and the browser tests reach the controls with Tab, check the focus ring and press them with Space. No change to the library.
+
 ## [1.12.0] - 2026-12-07
 
 ### Changed
@@ -139,7 +145,8 @@ All notable changes to `io.github.jantursky:kapow` and its companion artifacts a
 - `kapow-multihaptic` (`io.github.jantursky:kapow-multihaptic`): `rememberMultihapticFeedback()` plays feedback events as haptics through multihaptic.
 - Targets: Android (minSdk 23), iOS, JVM and wasmJs. The core needs only Compose runtime, foundation, UI and animation. Not yet checked on an Android or iOS device, or in Firefox and Safari.
 
-[Unreleased]: https://github.com/jantursky/kapow/compare/1.12.0...HEAD
+[Unreleased]: https://github.com/jantursky/kapow/compare/1.13.0...HEAD
+[1.13.0]: https://github.com/jantursky/kapow/compare/1.12.0...1.13.0
 [1.12.0]: https://github.com/jantursky/kapow/compare/1.11.0...1.12.0
 [1.11.0]: https://github.com/jantursky/kapow/compare/1.10.0...1.11.0
 [1.10.0]: https://github.com/jantursky/kapow/compare/1.9.0...1.10.0

@@ -53,14 +53,14 @@ Compose already animates layout, alpha and transforms well, and libraries like a
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.jantursky:kapow:1.12.0")
+            implementation("io.github.jantursky:kapow:1.13.0")
             // Optional:
-            implementation("io.github.jantursky:kapow-crease:1.12.0")
-            implementation("io.github.jantursky:kapow-multihaptic:1.12.0")
+            implementation("io.github.jantursky:kapow-crease:1.13.0")
+            implementation("io.github.jantursky:kapow-multihaptic:1.13.0")
         }
         commonTest.dependencies {
             // Optional: switch effects off in your UI tests.
-            implementation("io.github.jantursky:kapow-test:1.12.0")
+            implementation("io.github.jantursky:kapow-test:1.13.0")
         }
     }
 }

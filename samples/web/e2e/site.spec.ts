@@ -208,9 +208,12 @@ const LIVE = [
   'change-pulse',
   'change-glow',
   'change-delay',
+  'change-tuning',
   'conditional-glow',
+  'conditional-tuning',
   'progress-shine',
   'progress-glow',
+  'progress-tuning',
   'progress-scroll',
   'more-hinge',
   'more-feedback',
@@ -373,6 +376,43 @@ test('?autoplay=0 opens an example paused, and its controls still work', async (
   await page.keyboard.press('Tab')
   await page.keyboard.press('Enter')
   await expect.poll(async () => difference(still, await stage.screenshot()), { timeout: 5_000 }).toBeGreaterThan(2)
+})
+
+// The gallery is one canvas, so a control has no DOM node to find. Tab walks a page's controls in order, Space presses
+// the one in focus, and the code panel shows what the controls hold. These are the controls of the progress glow page:
+// Play, the progress slider, three shapes, four colors, the radius slider and the two switches.
+const PROGRESS_GLOW_CONTROLS = 12
+
+// A focus ring is a 2 dp outline with a glow around one control, so it moves the mean difference of the whole stage
+// only a little. An unfocused stage that has settled differs from itself by 0.
+const FOCUS_RING_MIN_DIFFERENCE = 0.03
+
+test('the controls of a page are reached by Tab, show a focus ring and work with Space', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'A phone has no keyboard.')
+  await page.goto('/?autoplay=0#progress-glow')
+  await ready(page)
+  const stage = page.locator('#stage')
+  await settled(stage)
+  await page.locator('#stage canvas').focus()
+  for (let control = 1; control <= PROGRESS_GLOW_CONTROLS; control++) {
+    const unfocused = await stage.screenshot()
+    await page.keyboard.press('Tab')
+    await expect
+      .poll(async () => difference(unfocused, await stage.screenshot()), {
+        message: `a focus ring shows on control ${control}`,
+        timeout: 5_000,
+      })
+      .toBeGreaterThan(FOCUS_RING_MIN_DIFFERENCE)
+    await page.keyboard.press('Space')
+    // Play starts a sweep; the next control is looked at once it has finished.
+    await settled(stage)
+  }
+  // Space chose the last shape and the last color of their segmented controls and turned both switches on.
+  const source = page.locator('#source')
+  await expect(source).toContainText('shape = CircleShape')
+  await expect(source).toContainText('Color(0xFF3D7BFF)')
+  await expect(source).toContainText('alphaCurve')
+  await expect(source).toContainText('colorRamp')
 })
 
 const LINKS = {
