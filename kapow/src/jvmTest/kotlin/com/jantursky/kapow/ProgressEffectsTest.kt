@@ -14,7 +14,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
+import io.github.takahirom.roborazzi.captureRoboImage
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -162,5 +164,31 @@ class ProgressEffectsTest {
             mainClock.advanceTimeByFrame()
             at(0.5f)
             assertTrue(events.isEmpty())
+        }
+
+    @Test
+    fun irisKeyFrame() =
+        runEffectTest {
+            scene()
+            at(0.4f)
+            onRoot().captureRoboImage("src/jvmTest/screenshots/progress_iris_40.png")
+        }
+
+    @Test
+    fun glowKeyFrame() =
+        runEffectTest {
+            effect = ProgressEffect.glow(Color.Red)
+            scene()
+            at(0.6f)
+            onRoot().captureRoboImage("src/jvmTest/screenshots/progress_glow_60.png")
+        }
+
+    @Test
+    fun shineKeyFrame() =
+        runEffectTest {
+            effect = ProgressEffect.shine()
+            scene()
+            at(0.5f)
+            onRoot().captureRoboImage("src/jvmTest/screenshots/progress_shine_50.png")
         }
 }

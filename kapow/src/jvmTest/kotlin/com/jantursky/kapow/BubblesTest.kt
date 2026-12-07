@@ -1,6 +1,8 @@
 package com.jantursky.kapow
 
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.onRoot
+import io.github.takahirom.roborazzi.captureRoboImage
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -36,5 +38,14 @@ class BubblesTest {
         runEffectTest {
             scene.show(this, effect)
             assertTrue(scene.compositionsWhileOn(this) <= 1)
+        }
+
+    @Test
+    fun keyFrame() =
+        runEffectTest {
+            scene.show(this, effect)
+            scene.on = true
+            mainClock.advanceTimeBy(700)
+            onRoot().captureRoboImage("src/jvmTest/screenshots/bubbles_700.png")
         }
 }

@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import sharp from 'sharp'
 import { isKnownConsoleError, skipKnownGaps } from './engine-skips'
 
@@ -35,6 +35,39 @@ const difference = async (a: Buffer, b: Buffer) => {
   for (let i = 0; i < x.length; i++) sum += Math.abs(x[i] - y[i])
   return sum / x.length
 }
+
+// Resolves after the page has painted [count] frames, which is when an effect started before it has been drawn.
+const frames = (page: Page, count = 2) =>
+  page.evaluate(
+    (left) =>
+      new Promise<void>((resolve) => {
+        const step = () => (left-- > 0 ? requestAnimationFrame(step) : resolve())
+        step()
+      }),
+    count,
+  )
+
+// Resolves once the stage has stopped changing: two screenshots a poll apart are the same.
+const settled = async (stage: Locator) => {
+  let previous = await stage.screenshot()
+  await expect
+    .poll(
+      async () => {
+        const next = await stage.screenshot()
+        const moved = await difference(previous, next)
+        previous = next
+        return moved
+      },
+      { timeout: 10_000, intervals: [250] },
+    )
+    .toBeLessThan(0.5)
+}
+
+// Frames an effect has to run in for an error to show: about 0.7 s at 60 fps, as long as the effects take.
+const EFFECT_FRAMES = 40
+
+// The span a "nothing moves" check looks across. It is a deliberate wait, not a way to let something finish.
+const STILL_INTERVAL_MS = 3_000
 
 const openSidebar = async (page: Page) => {
   const details = page.locator('#sidebar-details')
@@ -134,7 +167,7 @@ test('the flash safe switch is off by default and can be turned on', async ({ pa
   await expect(flashSafe).not.toBeChecked()
   await flashSafe.check()
   await expect(flashSafe).toBeChecked()
-  await page.waitForTimeout(500)
+  await frames(page)
   expect(errors).toEqual([])
 })
 
@@ -148,7 +181,7 @@ test('haptics are off by default and firing with them on raises no errors', asyn
   await page.locator('#stage canvas').focus()
   await page.keyboard.press('Tab')
   await page.keyboard.press('Enter')
-  await page.waitForTimeout(700)
+  await frames(page, EFFECT_FRAMES)
   expect(errors).toEqual([])
 })
 
@@ -256,9 +289,9 @@ for (const id of LIVE) {
     await page.locator('#stage canvas').focus()
     await page.keyboard.press('Tab')
     await page.keyboard.press('Enter')
-    await page.waitForTimeout(700)
+    await frames(page, EFFECT_FRAMES)
     await page.keyboard.press('Enter')
-    await page.waitForTimeout(700)
+    await frames(page, EFFECT_FRAMES)
     expect(errors).toEqual([])
   })
 }
@@ -315,11 +348,11 @@ test('pausing stops autoplay and playing starts it again', async ({ page }) => {
   await page.getByRole('button', { name: 'Pause autoplay' }).click()
   const play = page.getByRole('button', { name: 'Play autoplay' })
   await expect(play).toBeVisible()
-  // Let a running transition finish, then nothing moves.
-  await page.waitForTimeout(1_200)
+  // A running transition finishes, then nothing moves across the next STILL_INTERVAL_MS.
   const stage = page.locator('#stage')
+  await settled(stage)
   const paused = await stage.screenshot()
-  await page.waitForTimeout(3_000)
+  await page.waitForTimeout(STILL_INTERVAL_MS)
   expect(await difference(paused, await stage.screenshot())).toBeLessThan(0.5)
 
   await play.click()
@@ -333,7 +366,7 @@ test('?autoplay=0 opens an example paused, and its controls still work', async (
   await expect(page.getByRole('button', { name: 'Play autoplay' })).toBeVisible()
   const stage = page.locator('#stage')
   const still = await stage.screenshot()
-  await page.waitForTimeout(2_000)
+  await page.waitForTimeout(STILL_INTERVAL_MS)
   expect(await difference(still, await stage.screenshot())).toBeLessThan(0.5)
   // Show is the first control.
   await page.locator('#stage canvas').focus()
@@ -496,7 +529,7 @@ test('the overview grid never scrolls sideways', async ({ page }) => {
   await page.goto('/')
   await gridReady(page)
   await scrollToGrid(page)
-  await page.waitForTimeout(500)
+  await frames(page)
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   expect(overflow).toBeLessThanOrEqual(0)
 })

@@ -2,7 +2,9 @@ package com.jantursky.kapow
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
+import io.github.takahirom.roborazzi.captureRoboImage
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -58,5 +60,14 @@ class BreatheTest {
         runEffectTest {
             scene.show(this, effect)
             assertTrue(scene.compositionsWhileOn(this) <= 1)
+        }
+
+    @Test
+    fun keyFrame() =
+        runEffectTest {
+            scene.show(this, effect)
+            scene.on = true
+            mainClock.advanceTimeBy(750)
+            onRoot().captureRoboImage("src/jvmTest/screenshots/breathe_750.png")
         }
 }

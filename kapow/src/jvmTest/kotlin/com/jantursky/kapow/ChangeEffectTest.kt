@@ -79,6 +79,38 @@ class ChangeEffectTest {
         }
 
     @Test
+    fun theCooldownWrapperPlaysTwoChangesInsideItOnce() =
+        runEffectTest {
+            val effect = RecordingEffect()
+            var value by mutableIntStateOf(0)
+            setEffectContent { Element(Modifier.changeEffect(value, effect.cooldown(500.milliseconds))) }
+            value = 1
+            mainClock.advanceTimeBy(100)
+            value = 2
+            mainClock.advanceTimeBy(100)
+            assertEquals(1, effect.log.size, "the second change came 100 ms after the first, inside 500 ms")
+            mainClock.advanceTimeBy(500)
+            value = 3
+            mainClock.advanceTimeBy(100)
+            assertEquals(2, effect.log.size, "a change after the cooldown plays again")
+        }
+
+    @Test
+    fun timesTwoPlaysTwiceForThreeChangesInOneSeries() =
+        runEffectTest {
+            val effect = RecordingEffect()
+            var value by mutableIntStateOf(0)
+            setEffectContent { Element(Modifier.changeEffect(value, effect.times(2, 100.milliseconds))) }
+            value = 1
+            mainClock.advanceTimeBy(20)
+            value = 2
+            mainClock.advanceTimeBy(20)
+            value = 3
+            mainClock.advanceTimeBy(500)
+            assertEquals(2, effect.log.size, "one series of two plays; the changes inside it are ignored")
+        }
+
+    @Test
     fun delayedEffectsWait() =
         runEffectTest {
             val effect = RecordingEffect()

@@ -104,3 +104,25 @@ jobs:
           # TASKS is a fixed list of task names built above, split on purpose.
           # shellcheck disable=SC2086
           ./gradlew $TASKS --no-configuration-cache
+      - name: Wait until every module resolves on Maven Central
+        run: |
+          version="${TAG#v}"
+          # Central indexes a few minutes after the upload, so poll instead of checking once.
+          deadline=$((SECONDS + 1800))
+          while true; do
+            missing=""
+            for module in kapow kapow-crease kapow-multihaptic kapow-test; do
+              curl -sf "https://repo1.maven.org/maven2/io/github/jantursky/$module/$version/$module-$version.pom" > /dev/null ||
+                missing="$missing $module"
+            done
+            if [ -z "$missing" ]; then
+              echo "All four modules resolve at $version"
+              exit 0
+            fi
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              echo "::error::Not on Maven Central after 30 minutes:$missing at $version" >&2
+              exit 1
+            fi
+            echo "Waiting for:$missing"
+            sleep 30
+          done

@@ -16,9 +16,11 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.sp
+import io.github.takahirom.roborazzi.captureRoboImage
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -300,5 +302,14 @@ class CounterTest {
             assertFailsWith<IllegalArgumentException> {
                 setEffectContent { KapowCounter(1, duration = (-1).milliseconds) }
             }
+        }
+
+    @Test
+    fun keyFrame() =
+        runEffectTest {
+            scene()
+            value = 1234
+            mainClock.advanceTimeBy(250)
+            onRoot().captureRoboImage("src/jvmTest/screenshots/counter_250.png")
         }
 }

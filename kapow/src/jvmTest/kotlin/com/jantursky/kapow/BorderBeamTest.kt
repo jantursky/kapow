@@ -8,7 +8,9 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
+import io.github.takahirom.roborazzi.captureRoboImage
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -80,5 +82,14 @@ class BorderBeamTest {
             list.requestScrollToItem(30)
             mainClock.advanceTimeBy(500)
             assertTrue(capture().colorAt(1, 50).red > Cobalt.red + 0.05f)
+        }
+
+    @Test
+    fun keyFrame() =
+        runEffectTest {
+            scene.show(this, effect)
+            scene.on = true
+            mainClock.advanceTimeBy(500)
+            onRoot().captureRoboImage("src/jvmTest/screenshots/border_beam_500.png")
         }
 }

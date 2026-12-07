@@ -1,12 +1,13 @@
 name: Demo
 
-# Builds the gallery and deploys it as a static site to Vercel after each change to
-# the library, the samples or the Gradle build. Forks have no Vercel secrets, so the
-# deploy step is skipped there.
+# Builds the gallery and deploys it as a static site to Vercel after the CI workflow has passed on a push to main
+# that changed the library, the samples or the Gradle build. A failing CI never deploys. Forks have no Vercel
+# secrets, so the deploy step is skipped there.
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
-    paths: ['kapow/**', 'kapow-crease/**', 'kapow-multihaptic/**', 'kapow-test/**', 'samples/**', 'gradle/**', 'build.gradle.kts', 'settings.gradle.kts', 'gradle.properties']
   workflow_dispatch:
 
 concurrency:
@@ -18,17 +19,37 @@ permissions:
 
 jobs:
   deploy:
+    # Only a CI run that passed for a push; a run by hand has no workflow_run.
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The commit CI passed on, not whatever main has moved to since.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 2
+      - name: Check that the commit changed the gallery or what it builds from
+        id: changed
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] ||
+            git diff --name-only HEAD^ HEAD | grep -Eq '^(kapow|kapow-crease|kapow-multihaptic|kapow-test|samples|gradle)/|^(build\.gradle\.kts|settings\.gradle\.kts|gradle\.properties)$'; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing the gallery builds from changed; skipping the deploy."
+          fi
       - uses: actions/setup-java@v6
+        if: steps.changed.outputs.deploy == 'true'
         with:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v6
+        if: steps.changed.outputs.deploy == 'true'
       - name: Build the gallery
+        if: steps.changed.outputs.deploy == 'true'
         run: ./gradlew :samples:web:wasmJsBrowserDistribution
       - name: Check for Vercel credentials
+        if: steps.changed.outputs.deploy == 'true'
         id: vercel
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
@@ -40,4 +61,4 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-        run: npx vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"
+        run: npx vercel@68.7.0 deploy --prod --yes --token "$VERCEL_TOKEN"

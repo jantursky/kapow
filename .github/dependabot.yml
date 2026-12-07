@@ -2,6 +2,7 @@ version: 2
 updates:
   - package-ecosystem: gradle
     directory: /
+    labels: ['skip-changelog']
     schedule:
       interval: weekly
     groups:
@@ -21,6 +22,7 @@ updates:
           - 'io.github.takahirom.roborazzi*'
   - package-ecosystem: bun
     directory: /
+    labels: ['skip-changelog']
     schedule:
       interval: weekly
     groups:
@@ -28,5 +30,6 @@ updates:
         patterns: ['*']
   - package-ecosystem: github-actions
     directory: /
+    labels: ['skip-changelog']
     schedule:
       interval: monthly

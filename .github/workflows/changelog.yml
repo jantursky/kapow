@@ -1,0 +1,32 @@
+name: Changelog
+
+# A pull request has to say what changed for users: a new line under `## [Unreleased]` in CHANGELOG.md. Label the
+# pull request `skip-changelog` when nothing users will notice changed, such as a dependency bump or a test.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  changelog:
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'skip-changelog') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: CHANGELOG.md has a new line under Unreleased
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          unreleased() {
+            awk '/^## \[Unreleased\]/ { on = 1; next } on && /^## \[/ { exit } on && /^\[.*\]: / { exit } on && NF { print }'
+          }
+          git show "$BASE:CHANGELOG.md" | unreleased | sort > /tmp/before.txt
+          unreleased < CHANGELOG.md | sort > /tmp/after.txt
+          if [ -z "$(comm -13 /tmp/before.txt /tmp/after.txt)" ]; then
+            echo "::error file=CHANGELOG.md::Add a line under '## [Unreleased]', or label the pull request 'skip-changelog'."
+            exit 1
+          fi

@@ -14,7 +14,9 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
+import io.github.takahirom.roborazzi.captureRoboImage
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -244,5 +246,23 @@ class ConditionalEffectsTest {
             on = true
             mainClock.advanceTimeBy(100)
             assertTrue(events.isEmpty())
+        }
+
+    @Test
+    fun pushDownKeyFrame() =
+        runEffectTest {
+            scene(ConditionalEffect.pushDown())
+            on = true
+            mainClock.advanceTimeBy(400)
+            onRoot().captureRoboImage("src/jvmTest/screenshots/push_down_400.png")
+        }
+
+    @Test
+    fun smokeKeyFrame() =
+        runEffectTest {
+            scene(ConditionalEffect.smoke(Color.Black))
+            on = true
+            mainClock.advanceTimeBy(1200)
+            onRoot().captureRoboImage("src/jvmTest/screenshots/smoke_1200.png")
         }
 }

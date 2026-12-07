@@ -4,6 +4,12 @@ All notable changes to `io.github.jantursky:kapow` and its companion artifacts a
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-07
+
+### Changed
+
+- Tests and CI only, no change to the library: 16 more effects have a screenshot golden, `cooldown` and `times` have behaviour tests, the browser tests wait on state instead of fixed sleeps, the demo deploys only after CI passes with a pinned Vercel CLI, pull requests need a changelog line, and a release waits until all four modules resolve on Maven Central.
+
 ## [1.11.0] - 2026-12-07
 
 ### Added
@@ -133,7 +139,8 @@ All notable changes to `io.github.jantursky:kapow` and its companion artifacts a
 - `kapow-multihaptic` (`io.github.jantursky:kapow-multihaptic`): `rememberMultihapticFeedback()` plays feedback events as haptics through multihaptic.
 - Targets: Android (minSdk 23), iOS, JVM and wasmJs. The core needs only Compose runtime, foundation, UI and animation. Not yet checked on an Android or iOS device, or in Firefox and Safari.
 
-[Unreleased]: https://github.com/jantursky/kapow/compare/1.11.0...HEAD
+[Unreleased]: https://github.com/jantursky/kapow/compare/1.12.0...HEAD
+[1.12.0]: https://github.com/jantursky/kapow/compare/1.11.0...1.12.0
 [1.11.0]: https://github.com/jantursky/kapow/compare/1.10.0...1.11.0
 [1.10.0]: https://github.com/jantursky/kapow/compare/1.9.0...1.10.0
 [1.9.0]: https://github.com/jantursky/kapow/compare/1.8.0...1.9.0

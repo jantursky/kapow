@@ -16,10 +16,12 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.sp
+import io.github.takahirom.roborazzi.captureRoboImage
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -228,4 +230,12 @@ class TypewriterTest {
         assertFailsWith<IllegalArgumentException> { TypewriterCursor.bar(blink = 0.milliseconds) }
         assertFailsWith<IllegalArgumentException> { TypewriterCursor.bar(width = Dp.Hairline) }
     }
+
+    @Test
+    fun keyFrame() =
+        runEffectTest {
+            scene()
+            mainClock.advanceTimeBy(400)
+            onRoot().captureRoboImage("src/jvmTest/screenshots/typewriter_400.png")
+        }
 }
