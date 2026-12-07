@@ -34,4 +34,19 @@ class MultihapticFeedbackTest {
                 KapowFeedbackEvent.Custom("x"),
             ).forEach(handler::perform)
         }
+
+    @Test
+    fun aHandlerWithOverridesIsKeptAndTakesCustomEvents() =
+        runDesktopComposeUiTest {
+            val seen = mutableListOf<KapowFeedback>()
+            var round by mutableIntStateOf(0)
+            setContent {
+                round
+                seen += rememberMultihapticFeedback { null }
+            }
+            round++
+            waitForIdle()
+            assertSame(seen.first(), seen.last())
+            seen.first().perform(KapowFeedbackEvent.Custom("coin"))
+        }
 }

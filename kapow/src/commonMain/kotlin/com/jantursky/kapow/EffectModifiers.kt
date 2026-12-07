@@ -185,7 +185,20 @@ public fun Modifier.edgeEffect(
 public fun Modifier.conditionalEffect(
     condition: Boolean,
     effect: ConditionalEffect,
-): Modifier = this then ConditionalEffectElement(condition, effect, null)
+): Modifier = this then ConditionalEffectElement(condition, effect, null, true, null)
+
+/**
+ * [conditionalEffect] with a switch and feedback. With [isEnabled] false the effect draws nothing and sends no
+ * feedback, yet keeps following [condition], so it picks up where it should when switched on again. [feedback] is
+ * asked of the [LocalKapowFeedback] handler each time the effect turns on, also with reduced motion.
+ */
+@Stable
+public fun Modifier.conditionalEffect(
+    condition: Boolean,
+    effect: ConditionalEffect,
+    isEnabled: Boolean = true,
+    feedback: KapowFeedbackEvent? = null,
+): Modifier = this then ConditionalEffectElement(condition, effect, null, isEnabled, feedback)
 
 /**
  * Keeps [effect] on while [interaction] is active on [interactionSource] (pressed, hovered, focused or dragged) and
@@ -197,7 +210,20 @@ public fun Modifier.conditionalEffect(
     interactionSource: InteractionSource,
     interaction: KapowInteraction,
     effect: ConditionalEffect,
-): Modifier = this then ConditionalEffectElement(false, effect, InteractionFire(interactionSource, interaction))
+): Modifier =
+    this then ConditionalEffectElement(false, effect, InteractionFire(interactionSource, interaction), true, null)
+
+/** [conditionalEffect] for an interaction, with a switch and feedback. See the condition overload. */
+@Stable
+public fun Modifier.conditionalEffect(
+    interactionSource: InteractionSource,
+    interaction: KapowInteraction,
+    effect: ConditionalEffect,
+    isEnabled: Boolean = true,
+    feedback: KapowFeedbackEvent? = null,
+): Modifier =
+    this then
+        ConditionalEffectElement(false, effect, InteractionFire(interactionSource, interaction), isEnabled, feedback)
 
 /**
  * Draws [effect] at [progress], a value from 0 to 1 (clamped). The lambda is read while drawing, so a progress
@@ -207,7 +233,20 @@ public fun Modifier.conditionalEffect(
 public fun Modifier.progressEffect(
     effect: ProgressEffect,
     progress: () -> Float,
-): Modifier = this then ProgressEffectElement(effect, progress)
+): Modifier = this then ProgressEffectElement(effect, progress, true, null)
+
+/**
+ * [progressEffect] with a switch and feedback. With [isEnabled] false the effect draws nothing and sends no feedback.
+ * [feedback] is asked of the [LocalKapowFeedback] handler each time [progress] rises from 0 to above 0, also with
+ * reduced motion. A progress that is above 0 when the element appears does not send it.
+ */
+@Stable
+public fun Modifier.progressEffect(
+    effect: ProgressEffect,
+    progress: () -> Float,
+    isEnabled: Boolean = true,
+    feedback: KapowFeedbackEvent? = null,
+): Modifier = this then ProgressEffectElement(effect, progress, isEnabled, feedback)
 
 private data class ChangeEffectElement(
     val value: Any?,
@@ -447,11 +486,14 @@ private data class ConditionalEffectElement(
     val condition: Boolean,
     val effect: ConditionalEffect,
     val interaction: InteractionFire?,
+    val isEnabled: Boolean,
+    val feedback: KapowFeedbackEvent?,
 ) : ModifierNodeElement<ConditionalEffectNode>() {
-    override fun create(): ConditionalEffectNode = ConditionalEffectNode(condition, effect, interaction)
+    override fun create(): ConditionalEffectNode =
+        ConditionalEffectNode(condition, effect, interaction, isEnabled, feedback)
 
     override fun update(node: ConditionalEffectNode) {
-        node.update(condition, effect, interaction)
+        node.update(condition, effect, interaction, isEnabled, feedback)
     }
 
     override fun InspectorInfo.inspectableProperties() {
@@ -459,6 +501,8 @@ private data class ConditionalEffectElement(
         properties["condition"] = condition
         properties["effect"] = effect
         properties["interaction"] = interaction
+        properties["isEnabled"] = isEnabled
+        properties["feedback"] = feedback
     }
 }
 
@@ -466,14 +510,26 @@ internal class ConditionalEffectNode(
     private var condition: Boolean,
     private var effect: ConditionalEffect,
     private var interaction: InteractionFire?,
+    private var isEnabled: Boolean,
+    private var feedback: KapowFeedbackEvent?,
 ) : EffectNode<ConditionalRunner>(effect.createRunner()) {
     private var collection: Job? = null
+
+    override val isSwitchedOn: Boolean get() = isEnabled
+
+    // Asked for each time the effect turns on, and not while the switch is off.
+    private fun turnedOn() {
+        if (isEnabled) perform(feedback)
+    }
 
     override fun newRunner(): ConditionalRunner = effect.createRunner()
 
     override fun onAttach() {
         super.onAttach()
-        if (condition) runner.setActive(this, true)
+        if (condition) {
+            runner.setActive(this, true)
+            turnedOn()
+        }
         startCollecting()
     }
 
@@ -494,7 +550,12 @@ internal class ConditionalEffectNode(
         condition: Boolean,
         effect: ConditionalEffect,
         interaction: InteractionFire?,
+        isEnabled: Boolean,
+        feedback: KapowFeedbackEvent?,
     ) {
+        if (isEnabled != this.isEnabled) invalidateDraw()
+        this.isEnabled = isEnabled
+        this.feedback = feedback
         val sourceChanged = interaction != this.interaction
         this.interaction = interaction
         // With an interaction the node follows the source itself and the condition passed in is a placeholder.
@@ -505,6 +566,7 @@ internal class ConditionalEffectNode(
             if (target && isAttached) runner.setActive(this, true)
         } else if (target != this.condition && isAttached) {
             runner.setActive(this, target)
+            if (target) turnedOn()
         }
         this.condition = target
         if (sourceChanged && isAttached) startCollecting()
@@ -522,6 +584,7 @@ internal class ConditionalEffectNode(
                     if (tracker.onInteraction(it) && tracker.isActive != condition) {
                         condition = tracker.isActive
                         runner.setActive(this@ConditionalEffectNode, condition)
+                        if (condition) turnedOn()
                     }
                 }
             }
@@ -531,35 +594,72 @@ internal class ConditionalEffectNode(
 private class ProgressEffectElement(
     val effect: ProgressEffect,
     val progress: () -> Float,
+    val isEnabled: Boolean,
+    val feedback: KapowFeedbackEvent?,
 ) : ModifierNodeElement<ProgressEffectNode>() {
-    override fun create(): ProgressEffectNode = ProgressEffectNode(effect, progress)
+    override fun create(): ProgressEffectNode = ProgressEffectNode(effect, progress, isEnabled, feedback)
 
     override fun update(node: ProgressEffectNode) {
-        node.update(effect, progress)
+        node.update(effect, progress, isEnabled, feedback)
     }
 
     override fun InspectorInfo.inspectableProperties() {
         name = "progressEffect"
         properties["effect"] = effect
+        properties["isEnabled"] = isEnabled
+        properties["feedback"] = feedback
     }
 
     // A new lambda only updates the node. It matters when the lambda captures a plain value instead of reading state.
     override fun equals(other: Any?): Boolean =
-        other is ProgressEffectElement && other.effect == effect && other.progress === progress
+        other is ProgressEffectElement &&
+            other.effect == effect &&
+            other.progress === progress &&
+            other.isEnabled == isEnabled &&
+            other.feedback == feedback
 
-    override fun hashCode(): Int = 31 * effect.hashCode() + progress.hashCode()
+    override fun hashCode(): Int =
+        31 * (31 * (31 * effect.hashCode() + progress.hashCode()) + isEnabled.hashCode()) + feedback.hashCode()
 }
 
 internal class ProgressEffectNode(
     private var effect: ProgressEffect,
     private var progress: () -> Float,
+    private var isEnabled: Boolean,
+    private var feedback: KapowFeedbackEvent?,
 ) : EffectNode<ProgressRunner>(effect.createRunner().also { it.progress = progress }) {
+    // The last progress seen while drawing, null until the first draw. The first one only sets the baseline.
+    private var lastProgress: Float? = null
+
+    override val isSwitchedOn: Boolean get() = isEnabled
+
     override fun newRunner(): ProgressRunner = effect.createRunner().also { it.progress = progress }
+
+    override fun onDetach() {
+        lastProgress = null
+        super.onDetach()
+    }
+
+    // Read while drawing, so a progress backed by state is followed without recomposition.
+    override fun beforeDraw() {
+        val now = progress().coerceIn(0f, 1f)
+        val before = lastProgress
+        lastProgress = now
+        val event = feedback
+        if (event != null && isEnabled && before != null && before <= 0f && now > 0f) {
+            coroutineScope.launch { perform(event) }
+        }
+    }
 
     fun update(
         effect: ProgressEffect,
         progress: () -> Float,
+        isEnabled: Boolean,
+        feedback: KapowFeedbackEvent?,
     ) {
+        if (isEnabled != this.isEnabled) invalidateDraw()
+        this.isEnabled = isEnabled
+        this.feedback = feedback
         if (effect != this.effect) {
             this.effect = effect
             this.progress = progress

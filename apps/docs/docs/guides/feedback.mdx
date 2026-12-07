@@ -110,6 +110,39 @@ fun AppFeedback(content: @Composable () -> Unit) {
 }
 ```
 
+### Changing or adding a mapping
+
+Pass a lambda to `rememberMultihapticFeedback` to change one built-in event or map a custom one. It is asked first for each event: return a haptic to play it in place of the built-in one, or `null` to keep the built-in mapping.
+
+```kotlin
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import com.jantursky.kapow.KapowFeedbackEvent
+import com.jantursky.kapow.LocalKapowFeedback
+import com.jantursky.kapow.multihaptic.rememberMultihapticFeedback
+import top.ltfan.multihaptic.DelayType
+import top.ltfan.multihaptic.HapticEffect
+import top.ltfan.multihaptic.Primitive
+import top.ltfan.multihaptic.PrimitiveType
+import kotlin.time.Duration
+
+private val coin = HapticEffect(listOf(Primitive(PrimitiveType.Click, 1f, Duration.ZERO, DelayType.Pause)))
+
+@Composable
+fun CoinFeedback(content: @Composable () -> Unit) {
+    val feedback = rememberMultihapticFeedback { event ->
+        if (event == KapowFeedbackEvent.Custom("coin")) coin else null
+    }
+    CompositionLocalProvider(LocalKapowFeedback provides feedback, content = content)
+}
+```
+
+The lambda is read each time an event plays, so a new one takes effect without recreating the handler.
+
+### Switch and feedback on every modifier
+
+`conditionalEffect` and `progressEffect` take `isEnabled` and `feedback` like `changeEffect`. With `isEnabled = false` an effect draws nothing and sends no feedback. A conditional effect sends its `feedback` each time it turns on, and a progress effect each time its progress rises from 0 to above 0.
+
 multihaptic is at version 0.4.0, so its API may change. The adapter is small and kept in its own artifact for that reason.
 
 Not verified on a device yet: how the mapped haptics feel on iOS and on a range of Android phones.

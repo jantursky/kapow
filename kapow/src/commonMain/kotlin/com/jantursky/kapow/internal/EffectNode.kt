@@ -79,8 +79,11 @@ internal abstract class EffectNode<R : EffectRunner>(
 
     override val maxFlashesPerSecond: Int? get() = currentValueOf(LocalKapowMaxFlashesPerSecond)
 
+    /** False while the element's `isEnabled` switch is off: the effect keeps its state but draws nothing. */
+    protected open val isSwitchedOn: Boolean get() = true
+
     override fun emit(batch: ParticleBatch) {
-        if (!effectsEnabled) return
+        if (!effectsEnabled || !isSwitchedOn) return
         val emitter = coordinates
         val host = currentValueOf(LocalParticleHost)
         if (emitter != null && host != null && host.add(batch, emitter)) {
@@ -119,7 +122,7 @@ internal abstract class EffectNode<R : EffectRunner>(
 
     override fun ContentDrawScope.draw() {
         beforeDraw()
-        if (!effectsEnabled) {
+        if (!effectsEnabled || !isSwitchedOn) {
             releaseLayer()
             drawContent()
             return

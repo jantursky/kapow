@@ -1,7 +1,9 @@
 package com.jantursky.kapow.multihaptic
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import com.jantursky.kapow.KapowFeedback
 import com.jantursky.kapow.KapowFeedbackEvent
 import top.ltfan.multihaptic.DelayType
@@ -14,17 +16,35 @@ import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * A [KapowFeedback] that plays each built-in event on the device's vibrator through multihaptic. Custom events
- * are ignored; handle them with your own [KapowFeedback] if you need them.
+ * are ignored unless [overrides] maps them.
  *
  * ```
  * CompositionLocalProvider(LocalKapowFeedback provides rememberMultihapticFeedback()) { App() }
  * ```
  */
 @Composable
-public fun rememberMultihapticFeedback(): KapowFeedback {
+public fun rememberMultihapticFeedback(): KapowFeedback = rememberMultihapticFeedback { null }
+
+/**
+ * [rememberMultihapticFeedback] where [overrides] is asked first for each event: a haptic it returns is played in
+ * place of the built-in one, and null keeps the built-in mapping. That can change one built-in event or map a
+ * custom event such as `Custom("coin")`. The handler is kept across recompositions, and [overrides] is read each
+ * time an event plays, so a new lambda is the one used.
+ */
+@Composable
+public fun rememberMultihapticFeedback(overrides: (KapowFeedbackEvent) -> HapticEffect?): KapowFeedback {
     val vibrator = rememberVibrator()
-    return remember(vibrator) { KapowFeedback { event -> hapticEffectFor(event)?.let(vibrator::vibrate) } }
+    val current by rememberUpdatedState(overrides)
+    return remember(vibrator) {
+        KapowFeedback { event -> resolveHaptic(event, current)?.let(vibrator::vibrate) }
+    }
 }
+
+/** The vibration for [event]: what [overrides] returns for it, else the built-in one. */
+internal fun resolveHaptic(
+    event: KapowFeedbackEvent,
+    overrides: (KapowFeedbackEvent) -> HapticEffect?,
+): HapticEffect? = overrides(event) ?: hapticEffectFor(event)
 
 /** The vibration for [event], built from multihaptic's predefined primitives, or null for a custom event. */
 internal fun hapticEffectFor(event: KapowFeedbackEvent): HapticEffect? =

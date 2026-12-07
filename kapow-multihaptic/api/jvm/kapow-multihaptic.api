@@ -1,4 +1,5 @@
 public final class com/jantursky/kapow/multihaptic/MultihapticFeedbackKt {
 	public static final fun rememberMultihapticFeedback (Landroidx/compose/runtime/Composer;I)Lcom/jantursky/kapow/KapowFeedback;
+	public static final fun rememberMultihapticFeedback (Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)Lcom/jantursky/kapow/KapowFeedback;
 }
 

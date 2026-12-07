@@ -237,12 +237,18 @@ public final class com/jantursky/kapow/EffectModifiersKt {
 	public static synthetic fun changeEffect$default (Landroidx/compose/ui/Modifier;Ljava/lang/Object;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 	public static synthetic fun changeEffect$default (Landroidx/compose/ui/Modifier;Ljava/lang/Object;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;ZLkotlin/jvm/functions/Function0;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 	public static final fun conditionalEffect (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/interaction/InteractionSource;Lcom/jantursky/kapow/KapowInteraction;Lcom/jantursky/kapow/ConditionalEffect;)Landroidx/compose/ui/Modifier;
+	public static final fun conditionalEffect (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/interaction/InteractionSource;Lcom/jantursky/kapow/KapowInteraction;Lcom/jantursky/kapow/ConditionalEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;)Landroidx/compose/ui/Modifier;
 	public static final fun conditionalEffect (Landroidx/compose/ui/Modifier;ZLcom/jantursky/kapow/ConditionalEffect;)Landroidx/compose/ui/Modifier;
+	public static final fun conditionalEffect (Landroidx/compose/ui/Modifier;ZLcom/jantursky/kapow/ConditionalEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun conditionalEffect$default (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/interaction/InteractionSource;Lcom/jantursky/kapow/KapowInteraction;Lcom/jantursky/kapow/ConditionalEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun conditionalEffect$default (Landroidx/compose/ui/Modifier;ZLcom/jantursky/kapow/ConditionalEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 	public static final fun edgeEffect (Landroidx/compose/ui/Modifier;ZLcom/jantursky/kapow/KapowEdge;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;Z)Landroidx/compose/ui/Modifier;
 	public static final fun edgeEffect (Landroidx/compose/ui/Modifier;ZLcom/jantursky/kapow/KapowEdge;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;ZLkotlin/jvm/functions/Function0;)Landroidx/compose/ui/Modifier;
 	public static synthetic fun edgeEffect$default (Landroidx/compose/ui/Modifier;ZLcom/jantursky/kapow/KapowEdge;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 	public static synthetic fun edgeEffect$default (Landroidx/compose/ui/Modifier;ZLcom/jantursky/kapow/KapowEdge;Lcom/jantursky/kapow/ChangeEffect;ZLcom/jantursky/kapow/KapowFeedbackEvent;ZLkotlin/jvm/functions/Function0;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 	public static final fun progressEffect (Landroidx/compose/ui/Modifier;Lcom/jantursky/kapow/ProgressEffect;Lkotlin/jvm/functions/Function0;)Landroidx/compose/ui/Modifier;
+	public static final fun progressEffect (Landroidx/compose/ui/Modifier;Lcom/jantursky/kapow/ProgressEffect;Lkotlin/jvm/functions/Function0;ZLcom/jantursky/kapow/KapowFeedbackEvent;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun progressEffect$default (Landroidx/compose/ui/Modifier;Lcom/jantursky/kapow/ProgressEffect;Lkotlin/jvm/functions/Function0;ZLcom/jantursky/kapow/KapowFeedbackEvent;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 }
 
 public abstract class com/jantursky/kapow/EmissionArea {

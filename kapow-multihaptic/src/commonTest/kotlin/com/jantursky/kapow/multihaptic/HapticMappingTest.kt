@@ -40,4 +40,26 @@ class HapticMappingTest {
     fun customEventsAreLeftToTheApp() {
         assertNull(hapticEffectFor(KapowFeedbackEvent.Custom("confetti")))
     }
+
+    private val heavy = hapticEffectFor(KapowFeedbackEvent.ImpactHeavy)!!
+
+    @Test
+    fun anOverrideReplacesOneBuiltInEventAndLeavesTheRest() {
+        val overrides = { event: KapowFeedbackEvent -> if (event == KapowFeedbackEvent.Selection) heavy else null }
+        assertEquals(heavy, resolveHaptic(KapowFeedbackEvent.Selection, overrides))
+        assertEquals(hapticEffectFor(KapowFeedbackEvent.Success), resolveHaptic(KapowFeedbackEvent.Success, overrides))
+    }
+
+    @Test
+    fun anOverrideCanMapACustomEvent() {
+        val coin = KapowFeedbackEvent.Custom("coin")
+        val overrides = { event: KapowFeedbackEvent -> if (event == coin) heavy else null }
+        assertEquals(heavy, resolveHaptic(coin, overrides))
+        assertNull(resolveHaptic(KapowFeedbackEvent.Custom("other"), overrides))
+    }
+
+    @Test
+    fun noOverridesKeepEveryBuiltInMapping() {
+        for (event in builtIn) assertEquals(hapticEffectFor(event), resolveHaptic(event) { null }, "$event")
+    }
 }

@@ -4,6 +4,13 @@ All notable changes to `io.github.jantursky:kapow` and its companion artifacts a
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-07
+
+### Added
+
+- `conditionalEffect` and `progressEffect` take `isEnabled` and `feedback`, like `changeEffect`. A switched-off effect draws nothing and sends no feedback. A conditional effect sends its feedback each time it turns on, and a progress effect each time its progress rises from 0.
+- `rememberMultihapticFeedback` has an overload with an `overrides` lambda to change a built-in haptic or map a custom event such as `Custom("coin")`. Without it the mapping is unchanged.
+
 ## [1.10.0] - 2026-11-30
 
 ### Added
@@ -126,7 +133,8 @@ All notable changes to `io.github.jantursky:kapow` and its companion artifacts a
 - `kapow-multihaptic` (`io.github.jantursky:kapow-multihaptic`): `rememberMultihapticFeedback()` plays feedback events as haptics through multihaptic.
 - Targets: Android (minSdk 23), iOS, JVM and wasmJs. The core needs only Compose runtime, foundation, UI and animation. Not yet checked on an Android or iOS device, or in Firefox and Safari.
 
-[Unreleased]: https://github.com/jantursky/kapow/compare/1.10.0...HEAD
+[Unreleased]: https://github.com/jantursky/kapow/compare/1.11.0...HEAD
+[1.11.0]: https://github.com/jantursky/kapow/compare/1.10.0...1.11.0
 [1.10.0]: https://github.com/jantursky/kapow/compare/1.9.0...1.10.0
 [1.9.0]: https://github.com/jantursky/kapow/compare/1.8.0...1.9.0
 [1.8.0]: https://github.com/jantursky/kapow/compare/1.7.0...1.8.0

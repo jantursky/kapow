@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -96,5 +97,70 @@ class ProgressEffectsTest {
             effect = ProgressEffect.glow(Color.Red)
             mainClock.advanceTimeByFrame()
             assertTrue(capture().colorAt(258, 200) != Color.White, "a halo at full progress")
+        }
+
+    @Test
+    fun aSwitchedOffProgressDrawsNothing() =
+        runEffectTest {
+            var enabled by mutableStateOf(false)
+            setEffectContent {
+                Box(Modifier.fillMaxSize().background(Color.White)) {
+                    SolidElement(
+                        Modifier.offset(150.dp, 150.dp).progressEffect(effect, { progress }, isEnabled = enabled),
+                    )
+                }
+            }
+            mainClock.advanceTimeByFrame()
+            at(0.4f)
+            assertEquals(Cobalt, capture().colorAt(152, 152), "an off iris leaves the element whole")
+            enabled = true
+            mainClock.advanceTimeByFrame()
+            assertEquals(Color.White, capture().colorAt(152, 152), "an on iris clips the corner at 0.4")
+        }
+
+    @Test
+    fun feedbackIsSentWhenProgressRisesFromZero() =
+        runEffectTest {
+            val events = mutableListOf<KapowFeedbackEvent>()
+            setEffectContent {
+                CompositionLocalProvider(LocalKapowFeedback provides KapowFeedback { events += it }) {
+                    Box(Modifier.fillMaxSize().background(Color.White)) {
+                        SolidElement(
+                            Modifier.progressEffect(effect, { progress }, feedback = KapowFeedbackEvent.Selection),
+                        )
+                    }
+                }
+            }
+            mainClock.advanceTimeByFrame()
+            at(0.3f)
+            at(0.6f)
+            assertEquals(1, events.size, "once for the rise, none while it keeps going")
+            at(0f)
+            at(0.2f)
+            assertEquals(2, events.size)
+        }
+
+    @Test
+    fun noFeedbackIsSentByDefaultOrWhileSwitchedOff() =
+        runEffectTest {
+            val events = mutableListOf<KapowFeedbackEvent>()
+            setEffectContent {
+                CompositionLocalProvider(LocalKapowFeedback provides KapowFeedback { events += it }) {
+                    Box(Modifier.fillMaxSize().background(Color.White)) {
+                        SolidElement(Modifier.progressEffect(effect) { progress })
+                        SolidElement(
+                            Modifier.progressEffect(
+                                effect,
+                                { progress },
+                                isEnabled = false,
+                                feedback = KapowFeedbackEvent.Selection,
+                            ),
+                        )
+                    }
+                }
+            }
+            mainClock.advanceTimeByFrame()
+            at(0.5f)
+            assertTrue(events.isEmpty())
         }
 }

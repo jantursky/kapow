@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -174,5 +175,74 @@ class ConditionalEffectsTest {
             on = true
             repeat(60) { mainClock.advanceTimeByFrame() }
             assertTrue(counter.count - before <= 1)
+        }
+
+    @Test
+    fun aSwitchedOffEffectDrawsNothingAndResumesWhenSwitchedOn() =
+        runEffectTest {
+            var enabled by mutableStateOf(false)
+            val events = mutableListOf<KapowFeedbackEvent>()
+            setEffectContent {
+                CompositionLocalProvider(LocalKapowFeedback provides KapowFeedback { events += it }) {
+                    Box(Modifier.fillMaxSize().background(Color.White)) {
+                        SolidElement(
+                            Modifier
+                                .offset(150.dp, 150.dp)
+                                .conditionalEffect(
+                                    on,
+                                    ConditionalEffect.pushDown(0.5f),
+                                    isEnabled = enabled,
+                                    feedback = KapowFeedbackEvent.Success,
+                                ),
+                        )
+                    }
+                }
+            }
+            on = true
+            mainClock.advanceTimeBy(500)
+            assertEquals(Cobalt, capture().colorAt(152, 152), "pushed down but switched off")
+            assertTrue(events.isEmpty(), "no feedback while switched off")
+            enabled = true
+            mainClock.advanceTimeBy(500)
+            assertEquals(Color.White, capture().colorAt(152, 152), "the push shows once switched on")
+        }
+
+    @Test
+    fun feedbackIsSentEachTimeTheEffectTurnsOn() =
+        runEffectTest {
+            val events = mutableListOf<KapowFeedbackEvent>()
+            val log = mutableListOf<Boolean>()
+            setEffectContent {
+                CompositionLocalProvider(LocalKapowFeedback provides KapowFeedback { events += it }) {
+                    Element(
+                        Modifier.conditionalEffect(
+                            on,
+                            ActiveProbe(log),
+                            feedback = KapowFeedbackEvent.ImpactLight,
+                        ),
+                    )
+                }
+            }
+            repeat(2) {
+                on = true
+                mainClock.advanceTimeBy(100)
+                on = false
+                mainClock.advanceTimeBy(100)
+            }
+            assertEquals(2, events.size, "once per turn on, none for turning off")
+        }
+
+    @Test
+    fun withoutFeedbackNothingIsSent() =
+        runEffectTest {
+            val events = mutableListOf<KapowFeedbackEvent>()
+            setEffectContent {
+                CompositionLocalProvider(LocalKapowFeedback provides KapowFeedback { events += it }) {
+                    Element(Modifier.conditionalEffect(on, ActiveProbe(mutableListOf())))
+                }
+            }
+            on = true
+            mainClock.advanceTimeBy(100)
+            assertTrue(events.isEmpty())
         }
 }
