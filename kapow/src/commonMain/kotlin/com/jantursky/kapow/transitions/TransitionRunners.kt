@@ -1,5 +1,7 @@
 // Anvil timings (a fall in the first tenth, then a shake of 2·sin(3πt)·(1 − t) across and 4·sin(4πt)·(1 − t)
 // down) are derived from Pow (https://github.com/EmergeTools/Pow), MIT, see NOTICE.
+@file:OptIn(com.jantursky.kapow.ExperimentalKapowApi::class)
+
 package com.jantursky.kapow.transitions
 
 import androidx.compose.runtime.snapshotFlow
@@ -271,6 +273,11 @@ private class KindRunner(
                 cutClock(kind.origin, kind.softEdge.toPx(), kind.counterClockwise, p)
             }
 
+            is TransitionKind.Custom -> {
+                drawContent()
+                cutOutside(kind.mask.visibleArea(p, size))
+            }
+
             is TransitionKind.Blinds -> {
                 drawContent()
                 cutOutside(
@@ -376,7 +383,7 @@ private class KindRunner(
 
 private fun TransitionKind.isMask(): Boolean =
     this is TransitionKind.Iris || this is TransitionKind.Clock || this is TransitionKind.Wipe ||
-        this is TransitionKind.Blinds
+        this is TransitionKind.Blinds || this is TransitionKind.Custom
 
 private fun EffectContext.center(): Offset = Offset(size.width / 2f, size.height / 2f)
 

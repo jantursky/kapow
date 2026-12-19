@@ -1,0 +1,111 @@
+---
+title: "Experimental: custom effects"
+description: Define your own change effect and transition with the experimental custom API, and what it guarantees.
+---
+
+> **Experimental.** The custom effect API is marked `@ExperimentalKapowApi`. Using it needs an opt-in, and its shape may change in a later release before it is promoted. Built-in effects are not affected.
+
+Kapow's built-in effects cover most looks. When you need one bespoke look, you can write your own change effect or transition and use it where a built-in one is accepted. You get the same rules as built-in effects: `times`, `cooldown`, the enable switch, reduced motion and value equality all apply.
+
+## A custom change effect
+
+A change effect is an options object, a duration and a runner. Kapow creates one runner per element, calls `onStart` when the effect fires, `onFrame` for each frame with progress from 0 to 1, and `onEnd` when it finishes or stops.
+
+```kotlin
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.ContentDrawScope
+import androidx.compose.ui.unit.dp
+import com.jantursky.kapow.ChangeEffect
+import com.jantursky.kapow.ExperimentalKapowApi
+import com.jantursky.kapow.KapowChangeRunner
+import com.jantursky.kapow.changeEffect
+import com.jantursky.kapow.custom
+import kotlin.time.Duration.Companion.milliseconds
+
+/** The app's settings for the stripe. A data class, so equal settings make equal effects. */
+@OptIn(ExperimentalKapowApi::class)
+data class StripeOptions(val color: Color)
+
+@OptIn(ExperimentalKapowApi::class)
+class StripeRunner(private val options: StripeOptions) : KapowChangeRunner {
+    override fun onFrame(
+        progress: Float,
+        scope: ContentDrawScope,
+    ) {
+        // Fade the stripe out over the duration.
+        scope.drawRect(options.color, alpha = 1f - progress)
+    }
+}
+
+@OptIn(ExperimentalKapowApi::class)
+@Composable
+fun StripedBox(value: Int) {
+    Box(
+        Modifier
+            .size(120.dp)
+            .changeEffect(
+                value,
+                ChangeEffect.custom(StripeOptions(Color(0xFFFFB547)), 400.milliseconds) { StripeRunner(it) },
+            ),
+    )
+}
+```
+
+Use `ChangeEffect.custom` in a `changeEffect` the same way as a built-in effect, including `.times(...)` and `.cooldown(...)`.
+
+## A custom transition
+
+A transition decides what is visible at each progress, and Kapow cuts the rest away in the same offscreen layer the built-in masks use. You do not manage a clip yourself.
+
+```kotlin
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.unit.dp
+import com.jantursky.kapow.ExperimentalKapowApi
+import com.jantursky.kapow.KapowAnimatedVisibility
+import com.jantursky.kapow.KapowExit
+import com.jantursky.kapow.KapowTransitionMask
+import com.jantursky.kapow.custom
+import kotlin.time.Duration.Companion.milliseconds
+
+/** The app's settings for the wipe. */
+@OptIn(ExperimentalKapowApi::class)
+data class WipeOptions(val fromLeft: Boolean)
+
+@OptIn(ExperimentalKapowApi::class)
+@Composable
+fun WipingPanel(visible: Boolean) {
+    KapowAnimatedVisibility(
+        visible = visible,
+        exit =
+            KapowExit.custom(WipeOptions(fromLeft = true), 500.milliseconds) { _ ->
+                KapowTransitionMask { progress, size ->
+                    // The content stays visible on the left part of the element as progress falls.
+                    Path().apply { addRect(Rect(0f, 0f, size.width * progress, size.height)) }
+                }
+            },
+    ) {
+        Box(Modifier.size(120.dp).background(Color(0xFF6B62F2)))
+    }
+}
+```
+
+`KapowAnimatedVisibility` keeps the content on screen until the exit finishes, the same as for built-in exits.
+
+## Rules
+
+- **Opt in.** Every declaration in this API, and any code that calls it, needs `@OptIn(ExperimentalKapowApi::class)`.
+- **Equality.** Two custom effects are equal when their options and duration are equal. The runner or mask function is not compared, so keep options as a data class and recreating the effect on recomposition does not restart a running one.
+- **Reduced motion.** Under reduced motion Kapow does not call your runner. It plays the built-in brighten or fade instead, the same as any built-in effect.
+- **Flash limit.** Kapow cannot tell whether your effect flashes, so the app's flash limit does not apply to a custom effect. Keep custom effects gentle, and avoid rapid strobing.
+- **Cost.** Your `onFrame` runs on every frame of the effect. Keep it cheap, and do not allocate large objects in it.

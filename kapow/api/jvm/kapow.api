@@ -211,6 +211,12 @@ public final class com/jantursky/kapow/CounterMode : java/lang/Enum {
 	public static fun values ()[Lcom/jantursky/kapow/CounterMode;
 }
 
+public final class com/jantursky/kapow/CustomEffectsKt {
+	public static final fun custom-exY8QGI (Lcom/jantursky/kapow/ChangeEffect$Companion;Ljava/lang/Object;JLkotlin/jvm/functions/Function1;)Lcom/jantursky/kapow/ChangeEffect;
+	public static final fun custom-exY8QGI (Lcom/jantursky/kapow/KapowEnter$Companion;Ljava/lang/Object;JLkotlin/jvm/functions/Function1;)Lcom/jantursky/kapow/KapowEnter;
+	public static final fun custom-exY8QGI (Lcom/jantursky/kapow/KapowExit$Companion;Ljava/lang/Object;JLkotlin/jvm/functions/Function1;)Lcom/jantursky/kapow/KapowExit;
+}
+
 public final class com/jantursky/kapow/EdgeSide : java/lang/Enum {
 	public static final field Bottom Lcom/jantursky/kapow/EdgeSide;
 	public static final field End Lcom/jantursky/kapow/EdgeSide;
@@ -283,6 +289,9 @@ public final class com/jantursky/kapow/EmissionArea$Rect : com/jantursky/kapow/E
 	public fun toString ()Ljava/lang/String;
 }
 
+public abstract interface annotation class com/jantursky/kapow/ExperimentalKapowApi : java/lang/annotation/Annotation {
+}
+
 public final class com/jantursky/kapow/FeedbackKt {
 	public static final fun getLocalKapowFeedback ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 }
@@ -308,6 +317,17 @@ public final class com/jantursky/kapow/KapowAnnounce : java/lang/Enum {
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lcom/jantursky/kapow/KapowAnnounce;
 	public static fun values ()[Lcom/jantursky/kapow/KapowAnnounce;
+}
+
+public abstract interface class com/jantursky/kapow/KapowChangeRunner {
+	public fun onEnd ()V
+	public abstract fun onFrame (FLandroidx/compose/ui/graphics/drawscope/ContentDrawScope;)V
+	public fun onStart ()V
+}
+
+public final class com/jantursky/kapow/KapowChangeRunner$DefaultImpls {
+	public static fun onEnd (Lcom/jantursky/kapow/KapowChangeRunner;)V
+	public static fun onStart (Lcom/jantursky/kapow/KapowChangeRunner;)V
 }
 
 public final class com/jantursky/kapow/KapowColors {
@@ -644,6 +664,10 @@ public abstract interface annotation class com/jantursky/kapow/KapowTestApi : ja
 public final class com/jantursky/kapow/KapowTiltKt {
 	public static final fun kapowTilt-Yer7ZAE (Landroidx/compose/ui/Modifier;FLandroidx/compose/ui/graphics/Color;ZFF)Landroidx/compose/ui/Modifier;
 	public static synthetic fun kapowTilt-Yer7ZAE$default (Landroidx/compose/ui/Modifier;FLandroidx/compose/ui/graphics/Color;ZFFILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public abstract interface class com/jantursky/kapow/KapowTransitionMask {
+	public abstract fun visibleArea-d16Qtg0 (FJ)Landroidx/compose/ui/graphics/Path;
 }
 
 public final class com/jantursky/kapow/KapowTrigger {

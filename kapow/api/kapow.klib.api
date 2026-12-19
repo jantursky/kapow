@@ -6,6 +6,10 @@
 // - Show declarations: true
 
 // Library unique name: <kapow:kapow>
+open annotation class com.jantursky.kapow/ExperimentalKapowApi : kotlin/Annotation { // com.jantursky.kapow/ExperimentalKapowApi|null[0]
+    constructor <init>() // com.jantursky.kapow/ExperimentalKapowApi.<init>|<init>(){}[0]
+}
+
 open annotation class com.jantursky.kapow/KapowTestApi : kotlin/Annotation { // com.jantursky.kapow/KapowTestApi|null[0]
     constructor <init>() // com.jantursky.kapow/KapowTestApi.<init>|<init>(){}[0]
 }
@@ -255,6 +259,16 @@ final enum class com.jantursky.kapow/TypewriterMode : kotlin/Enum<com.jantursky.
 
 abstract fun interface com.jantursky.kapow/KapowFeedback { // com.jantursky.kapow/KapowFeedback|null[0]
     abstract fun perform(com.jantursky.kapow/KapowFeedbackEvent) // com.jantursky.kapow/KapowFeedback.perform|perform(com.jantursky.kapow.KapowFeedbackEvent){}[0]
+}
+
+abstract fun interface com.jantursky.kapow/KapowTransitionMask { // com.jantursky.kapow/KapowTransitionMask|null[0]
+    abstract fun visibleArea(kotlin/Float, androidx.compose.ui.geometry/Size): androidx.compose.ui.graphics/Path // com.jantursky.kapow/KapowTransitionMask.visibleArea|visibleArea(kotlin.Float;androidx.compose.ui.geometry.Size){}[0]
+}
+
+abstract interface com.jantursky.kapow/KapowChangeRunner { // com.jantursky.kapow/KapowChangeRunner|null[0]
+    abstract fun onFrame(kotlin/Float, androidx.compose.ui.graphics.drawscope/ContentDrawScope) // com.jantursky.kapow/KapowChangeRunner.onFrame|onFrame(kotlin.Float;androidx.compose.ui.graphics.drawscope.ContentDrawScope){}[0]
+    open fun onEnd() // com.jantursky.kapow/KapowChangeRunner.onEnd|onEnd(){}[0]
+    open fun onStart() // com.jantursky.kapow/KapowChangeRunner.onStart|onStart(){}[0]
 }
 
 abstract class com.jantursky.kapow/ChangeEffect { // com.jantursky.kapow/ChangeEffect|null[0]
@@ -734,6 +748,7 @@ final val com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Boing$stablepro
 final val com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Checker$stableprop // com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Checker$stableprop|#static{}com_jantursky_kapow_TransitionKind_Checker$stableprop[0]
 final val com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Clock$stableprop // com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Clock$stableprop|#static{}com_jantursky_kapow_TransitionKind_Clock$stableprop[0]
 final val com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Curtain$stableprop // com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Curtain$stableprop|#static{}com_jantursky_kapow_TransitionKind_Curtain$stableprop[0]
+final val com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Custom$stableprop // com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Custom$stableprop|#static{}com_jantursky_kapow_TransitionKind_Custom$stableprop[0]
 final val com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Disintegrate$stableprop // com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Disintegrate$stableprop|#static{}com_jantursky_kapow_TransitionKind_Disintegrate$stableprop[0]
 final val com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Dissolve$stableprop // com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Dissolve$stableprop|#static{}com_jantursky_kapow_TransitionKind_Dissolve$stableprop[0]
 final val com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Flicker$stableprop // com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Flicker$stableprop|#static{}com_jantursky_kapow_TransitionKind_Flicker$stableprop[0]
@@ -769,6 +784,9 @@ final fun (androidx.compose.ui/Modifier).com.jantursky.kapow/kapowTilt(kotlin/Fl
 final fun (androidx.compose.ui/Modifier).com.jantursky.kapow/kapowTransition(androidx.compose.animation/AnimatedVisibilityScope, com.jantursky.kapow/KapowEnter?, com.jantursky.kapow/KapowExit?, com.jantursky.kapow/KapowFeedbackEvent?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): androidx.compose.ui/Modifier // com.jantursky.kapow/kapowTransition|kapowTransition@androidx.compose.ui.Modifier(androidx.compose.animation.AnimatedVisibilityScope;com.jantursky.kapow.KapowEnter?;com.jantursky.kapow.KapowExit?;com.jantursky.kapow.KapowFeedbackEvent?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun (androidx.compose.ui/Modifier).com.jantursky.kapow/progressEffect(com.jantursky.kapow/ProgressEffect, kotlin/Function0<kotlin/Float>): androidx.compose.ui/Modifier // com.jantursky.kapow/progressEffect|progressEffect@androidx.compose.ui.Modifier(com.jantursky.kapow.ProgressEffect;kotlin.Function0<kotlin.Float>){}[0]
 final fun (androidx.compose.ui/Modifier).com.jantursky.kapow/progressEffect(com.jantursky.kapow/ProgressEffect, kotlin/Function0<kotlin/Float>, kotlin/Boolean = ..., com.jantursky.kapow/KapowFeedbackEvent? = ...): androidx.compose.ui/Modifier // com.jantursky.kapow/progressEffect|progressEffect@androidx.compose.ui.Modifier(com.jantursky.kapow.ProgressEffect;kotlin.Function0<kotlin.Float>;kotlin.Boolean;com.jantursky.kapow.KapowFeedbackEvent?){}[0]
+final fun <#A: kotlin/Any> (com.jantursky.kapow/ChangeEffect.Companion).com.jantursky.kapow/custom(#A, kotlin.time/Duration, kotlin/Function1<#A, com.jantursky.kapow/KapowChangeRunner>): com.jantursky.kapow/ChangeEffect // com.jantursky.kapow/custom|custom@com.jantursky.kapow.ChangeEffect.Companion(0:0;kotlin.time.Duration;kotlin.Function1<0:0,com.jantursky.kapow.KapowChangeRunner>){0§<kotlin.Any>}[0]
+final fun <#A: kotlin/Any> (com.jantursky.kapow/KapowEnter.Companion).com.jantursky.kapow/custom(#A, kotlin.time/Duration, kotlin/Function1<#A, com.jantursky.kapow/KapowTransitionMask>): com.jantursky.kapow/KapowEnter // com.jantursky.kapow/custom|custom@com.jantursky.kapow.KapowEnter.Companion(0:0;kotlin.time.Duration;kotlin.Function1<0:0,com.jantursky.kapow.KapowTransitionMask>){0§<kotlin.Any>}[0]
+final fun <#A: kotlin/Any> (com.jantursky.kapow/KapowExit.Companion).com.jantursky.kapow/custom(#A, kotlin.time/Duration, kotlin/Function1<#A, com.jantursky.kapow/KapowTransitionMask>): com.jantursky.kapow/KapowExit // com.jantursky.kapow/custom|custom@com.jantursky.kapow.KapowExit.Companion(0:0;kotlin.time.Duration;kotlin.Function1<0:0,com.jantursky.kapow.KapowTransitionMask>){0§<kotlin.Any>}[0]
 final fun <#A: kotlin/Any?> (androidx.compose.foundation.lazy/LazyListScope).com.jantursky.kapow/kapowItems(kotlin.collections/List<com.jantursky.kapow/KapowRow<#A>>, com.jantursky.kapow/ChangeEffect? = ..., com.jantursky.kapow/ChangeEffect? = ..., kotlin/Function4<androidx.compose.foundation.lazy/LazyItemScope, #A, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>) // com.jantursky.kapow/kapowItems|kapowItems@androidx.compose.foundation.lazy.LazyListScope(kotlin.collections.List<com.jantursky.kapow.KapowRow<0:0>>;com.jantursky.kapow.ChangeEffect?;com.jantursky.kapow.ChangeEffect?;kotlin.Function4<androidx.compose.foundation.lazy.LazyItemScope,0:0,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>){0§<kotlin.Any?>}[0]
 final fun <#A: kotlin/Any?> com.jantursky.kapow/rememberKapowRows(kotlin.collections/List<#A>, kotlin/Function1<#A, kotlin/Any?>, com.jantursky.kapow/KapowExit?, kotlin/Boolean, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): kotlin.collections/List<com.jantursky.kapow/KapowRow<#A>> // com.jantursky.kapow/rememberKapowRows|rememberKapowRows(kotlin.collections.List<0:0>;kotlin.Function1<0:0,kotlin.Any?>;com.jantursky.kapow.KapowExit?;kotlin.Boolean;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){0§<kotlin.Any?>}[0]
 final fun com.jantursky.kapow/KapowAnimatedVisibility(kotlin/Boolean, androidx.compose.ui/Modifier?, com.jantursky.kapow/KapowEnter?, com.jantursky.kapow/KapowExit?, androidx.compose.animation/EnterTransition?, androidx.compose.animation/ExitTransition?, com.jantursky.kapow/KapowFeedbackEvent?, kotlin/Function3<androidx.compose.animation/AnimatedVisibilityScope, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.jantursky.kapow/KapowAnimatedVisibility|KapowAnimatedVisibility(kotlin.Boolean;androidx.compose.ui.Modifier?;com.jantursky.kapow.KapowEnter?;com.jantursky.kapow.KapowExit?;androidx.compose.animation.EnterTransition?;androidx.compose.animation.ExitTransition?;com.jantursky.kapow.KapowFeedbackEvent?;kotlin.Function3<androidx.compose.animation.AnimatedVisibilityScope,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
@@ -818,6 +836,7 @@ final fun com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Boing$stablepro
 final fun com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Checker$stableprop_getter(): kotlin/Int // com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Checker$stableprop_getter|com_jantursky_kapow_TransitionKind_Checker$stableprop_getter(){}[0]
 final fun com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Clock$stableprop_getter(): kotlin/Int // com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Clock$stableprop_getter|com_jantursky_kapow_TransitionKind_Clock$stableprop_getter(){}[0]
 final fun com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Curtain$stableprop_getter(): kotlin/Int // com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Curtain$stableprop_getter|com_jantursky_kapow_TransitionKind_Curtain$stableprop_getter(){}[0]
+final fun com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Custom$stableprop_getter(): kotlin/Int // com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Custom$stableprop_getter|com_jantursky_kapow_TransitionKind_Custom$stableprop_getter(){}[0]
 final fun com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Disintegrate$stableprop_getter(): kotlin/Int // com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Disintegrate$stableprop_getter|com_jantursky_kapow_TransitionKind_Disintegrate$stableprop_getter(){}[0]
 final fun com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Dissolve$stableprop_getter(): kotlin/Int // com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Dissolve$stableprop_getter|com_jantursky_kapow_TransitionKind_Dissolve$stableprop_getter(){}[0]
 final fun com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Flicker$stableprop_getter(): kotlin/Int // com.jantursky.kapow/com_jantursky_kapow_TransitionKind_Flicker$stableprop_getter|com_jantursky_kapow_TransitionKind_Flicker$stableprop_getter(){}[0]

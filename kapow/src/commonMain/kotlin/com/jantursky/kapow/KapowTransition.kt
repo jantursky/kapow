@@ -1328,6 +1328,19 @@ private fun Float.checkedShading(): Float {
 internal sealed class TransitionKind {
     data object None : TransitionKind()
 
+    /** An app-defined mask from [KapowEnter.Companion.custom] or [KapowExit.Companion.custom]. Equal options are equal. */
+    @OptIn(ExperimentalKapowApi::class)
+    class Custom(
+        val options: Any,
+        val mask: KapowTransitionMask,
+    ) : TransitionKind() {
+        override fun equals(other: Any?): Boolean = other is Custom && options == other.options
+
+        override fun hashCode(): Int = options.hashCode()
+
+        override fun toString(): String = "Custom($options)"
+    }
+
     data class Iris(
         val origin: TransformOrigin,
         val softEdge: Dp = 0.dp,

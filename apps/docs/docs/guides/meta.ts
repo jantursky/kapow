@@ -19,5 +19,6 @@ export default defineMeta({
     'testing',
     'recipes',
     'from-pow',
+    'custom-effects',
   ],
 })
