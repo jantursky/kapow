@@ -4,6 +4,12 @@ All notable changes to `io.github.jantursky:kapow` and its companion artifacts a
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-19
+
+### Added
+
+- Experimental: custom change effects and transitions, opted in with `@ExperimentalKapowApi`. Use `ChangeEffect.custom`, `KapowEnter.custom` and `KapowExit.custom` with a `KapowChangeRunner` or a `KapowTransitionMask`. Custom effects follow the built-in rules for `times`, `cooldown`, the enable switch, reduced motion and value equality. The contract may change before it is promoted. See the "Experimental: custom effects" guide.
+
 ## [1.13.0] - 2026-12-08
 
 ### Changed
@@ -145,7 +151,8 @@ All notable changes to `io.github.jantursky:kapow` and its companion artifacts a
 - `kapow-multihaptic` (`io.github.jantursky:kapow-multihaptic`): `rememberMultihapticFeedback()` plays feedback events as haptics through multihaptic.
 - Targets: Android (minSdk 23), iOS, JVM and wasmJs. The core needs only Compose runtime, foundation, UI and animation. Not yet checked on an Android or iOS device, or in Firefox and Safari.
 
-[Unreleased]: https://github.com/jantursky/kapow/compare/1.13.0...HEAD
+[Unreleased]: https://github.com/jantursky/kapow/compare/1.14.0...HEAD
+[1.14.0]: https://github.com/jantursky/kapow/compare/1.13.0...1.14.0
 [1.13.0]: https://github.com/jantursky/kapow/compare/1.12.0...1.13.0
 [1.12.0]: https://github.com/jantursky/kapow/compare/1.11.0...1.12.0
 [1.11.0]: https://github.com/jantursky/kapow/compare/1.10.0...1.11.0
